@@ -1,4 +1,4 @@
-const CACHE = 'btv-2027-v2';
+const CACHE = 'btv-2027-v3';
 const CORE = ['./', 'index.html'];
 const EXTRA = ['https://cdn.tailwindcss.com'];
 self.addEventListener('install', e => {
