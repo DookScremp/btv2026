@@ -1,0 +1,3759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>BTV 26/27 • Offline BTV Planner (28 Dec – 1 Jan)</title>
+  <meta name="theme-color" content="#1D1548" />
+  <meta name="description" content="Official-times offline pocket timetable for Beyond The Valley 2026/27 (28 Dec 2026 – 1 Jan 2027) at the Barunah Plains, Hesse." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BTV 26/27" />
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================================================
+       1. MEREDITH 34 SUN-WASHED SAND EDITORIAL PALETTE & BASE TYPOGRAPHY
+       ======================================================================== */
+    :root {
+      --bg-sand: #F0EEFC;
+      --bg-sand-deep: #E3DFF8;
+      --card-ivory: #FFFFFF;
+      --ink-espresso: #1D1548;
+      --ink-muted: #4B4570;
+      --border-sand: #CFC8F0;
+
+      --accent-rust: #C81E66;
+      --accent-sky: #3B82A6;
+      --accent-ochre: #FFB000;
+      --accent-teal: #2B7A78;
+      --accent-sage: #4D7C4B;
+      --accent-crimson: #C83E37;
+
+      /* Priority Tier WCAG AA/AAA Tokens */
+      --tier-boot-border: #D97706;
+      --tier-boot-bg: #FEF6E6;
+      --tier-boot-badge: #B45309;
+
+      --tier-high-border: #0F766E;
+      --tier-high-bg: #EFF9F8;
+      --tier-high-badge: #0F766E;
+
+      --tier-mod-border: #1D6FA5;
+      --tier-mod-bg: #F0F7FC;
+      --tier-mod-badge: #1D6FA5;
+
+      --tier-neutral-border: #6B5E57;
+      --tier-neutral-bg: #FFFFFF;
+      --tier-neutral-badge: #6B5E57;
+
+      --tier-low-border: #B91C1C;
+      --tier-low-bg: #FDF2F2;
+      --tier-low-badge: #B91C1C;
+
+      --tier-break-border: #3F6212;
+      --tier-break-bg: #F3F7EE;
+      --tier-break-badge: #3F6212;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-sand);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(244, 166, 35, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(59, 130, 166, 0.07) 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-sand-deep) 100%);
+      color: var(--ink-espresso);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Bricolage Grotesque', 'Arial Black', serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Critical Visibility & Touch Safeguards */
+    .hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    /* Hide Install Buttons automatically when launched in Standalone PWA Mode */
+    @media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+      #openInstallBtn,
+      #nativePromptWrap {
+        display: none !important;
+      }
+    }
+
+    /* ========================================================================
+       2. EDITORIAL MASTHEAD & LIVE STATUS STRIP
+       ======================================================================== */
+    .masthead-card {
+      background: linear-gradient(135deg, #1D1548 0%, #35207A 65%, #7A2479 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--accent-ochre);
+      box-shadow: 0 8px 24px rgba(29, 21, 72, 0.16);
+    }
+
+    .rainbow-bar {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        var(--accent-rust) 0%,
+        var(--accent-ochre) 22%,
+        var(--accent-sage) 44%,
+        var(--accent-teal) 66%,
+        var(--accent-sky) 84%,
+        var(--accent-crimson) 100%
+      );
+    }
+
+    .live-pulse-dot {
+      animation: pulseLive 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 0.55; }
+    }
+
+    /* ========================================================================
+       3. UNIFIED LEGEND & MULTI-SELECT FILTER CHIPS
+       ======================================================================== */
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 2px solid var(--border-sand);
+      background-color: var(--card-ivory);
+      color: var(--ink-espresso);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .filter-chip:active {
+      transform: scale(0.97);
+    }
+
+    .filter-chip.active-all {
+      background-color: #1D1548;
+      color: #FFFFFF;
+      border-color: #1D1548;
+      box-shadow: 0 2px 8px rgba(29, 21, 72, 0.22);
+    }
+
+    .filter-chip.active-veryhigh {
+      background-color: var(--tier-boot-badge);
+      color: #FFFFFF;
+      border-color: var(--tier-boot-badge);
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
+    }
+
+    .filter-chip.active-high {
+      background-color: var(--tier-high-badge);
+      color: #FFFFFF;
+      border-color: var(--tier-high-badge);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    .filter-chip.active-modhigh {
+      background-color: var(--tier-mod-badge);
+      color: #FFFFFF;
+      border-color: var(--tier-mod-badge);
+      box-shadow: 0 2px 8px rgba(29, 111, 165, 0.25);
+    }
+
+    .filter-chip.active-neutral {
+      background-color: var(--tier-neutral-badge);
+      color: #FFFFFF;
+      border-color: var(--tier-neutral-badge);
+      box-shadow: 0 2px 8px rgba(107, 94, 87, 0.25);
+    }
+
+    .filter-chip.active-low {
+      background-color: var(--tier-low-badge);
+      color: #FFFFFF;
+      border-color: var(--tier-low-badge);
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.25);
+    }
+
+    .filter-chip.active-break {
+      background-color: var(--tier-break-badge);
+      color: #FFFFFF;
+      border-color: var(--tier-break-badge);
+      box-shadow: 0 2px 8px rgba(63, 98, 18, 0.25);
+    }
+
+    .filter-chip.active-ticked {
+      background-color: var(--accent-rust);
+      color: #FFFFFF;
+      border-color: var(--accent-rust);
+      box-shadow: 0 2px 8px rgba(168, 56, 43, 0.28);
+    }
+
+    /* ========================================================================
+       4. SCHEDULE SET CARDS & PRIORITY TIER STYLES
+       ======================================================================== */
+    .set-card {
+      position: relative;
+      border-radius: 1.15rem;
+      border: 2px solid var(--border-sand);
+      border-left-width: 7px;
+      background-color: var(--card-ivory);
+      padding: 0.95rem 1rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease;
+      box-shadow: 0 2px 8px rgba(29, 21, 72, 0.05);
+      overflow: hidden;
+    }
+
+    .set-card.tier-veryhigh {
+      border-color: rgba(217, 119, 6, 0.45);
+      border-left-color: var(--tier-boot-border);
+      background-color: var(--tier-boot-bg);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+    }
+
+    .set-card.tier-high {
+      border-color: rgba(15, 118, 110, 0.35);
+      border-left-color: var(--tier-high-border);
+      background-color: var(--tier-high-bg);
+    }
+
+    .set-card.tier-modhigh {
+      border-color: rgba(29, 111, 165, 0.35);
+      border-left-color: var(--tier-mod-border);
+      background-color: var(--tier-mod-bg);
+    }
+
+    .set-card.tier-neutral {
+      border-color: var(--border-sand);
+      border-left-color: var(--tier-neutral-border);
+      background-color: var(--tier-neutral-bg);
+    }
+
+    .set-card.tier-low {
+      border-color: rgba(185, 28, 28, 0.32);
+      border-left-color: var(--tier-low-border);
+      background-color: var(--tier-low-bg);
+    }
+
+    .set-card.tier-break {
+      border-color: rgba(63, 98, 18, 0.32);
+      border-left-color: var(--tier-break-border);
+      background-color: var(--tier-break-bg);
+    }
+
+    .set-card.is-live {
+      outline: 3px solid #C81E1E;
+      outline-offset: 1px;
+      box-shadow: 0 10px 26px rgba(200, 30, 30, 0.18);
+    }
+
+    .set-card.is-past {
+      opacity: 0.62;
+      filter: grayscale(0.28);
+    }
+
+    .set-card.is-past .act-title {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: rgba(29, 21, 72, 0.45);
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: 9999px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .badge-veryhigh { background-color: var(--tier-boot-badge); }
+    .badge-high { background-color: var(--tier-high-badge); }
+    .badge-modhigh { background-color: var(--tier-mod-badge); }
+    .badge-neutral { background-color: var(--tier-neutral-badge); }
+    .badge-low { background-color: var(--tier-low-badge); }
+    .badge-break { background-color: var(--tier-break-badge); }
+
+    .boot-watermark {
+      position: absolute;
+      right: 3.4rem;
+      bottom: 0.35rem;
+      width: 4.35rem;
+      height: 4.35rem;
+      opacity: 0.2;
+      pointer-events: none;
+      transform: rotate(-6deg);
+    }
+
+    .plan-check-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      min-width: 2.75rem;
+      border-radius: 0.9rem;
+      border: 2.5px solid #A79DD6;
+      background-color: #FFFFFF;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+      box-shadow: inset 0 1px 2px rgba(29, 21, 72, 0.08);
+    }
+
+    .plan-check-btn:hover {
+      border-color: #1D1548;
+    }
+
+    .plan-check-btn.checked {
+      background-color: #1D1548;
+      border-color: #1D1548;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(29, 21, 72, 0.24);
+    }
+
+    .tier-veryhigh .plan-check-btn.checked {
+      background-color: var(--tier-boot-badge);
+      border-color: var(--tier-boot-badge);
+    }
+
+    .tier-high .plan-check-btn.checked {
+      background-color: var(--tier-high-badge);
+      border-color: var(--tier-high-badge);
+    }
+
+    .tier-modhigh .plan-check-btn.checked {
+      background-color: var(--tier-mod-badge);
+      border-color: var(--tier-mod-badge);
+    }
+
+    /* ========================================================================
+       5. CUSTOMIZE TAB PILL BUTTONS, RESIZABLE NOTE TEXTAREA & MODALS
+       ======================================================================== */
+    .cust-tier-btn {
+      padding: 0.42rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.73rem;
+      font-weight: 800;
+      border: 2px solid var(--border-sand);
+      background-color: #F0EEFC;
+      color: var(--ink-espresso);
+      transition: all 0.12s ease;
+      text-align: center;
+    }
+
+    .cust-tier-btn.selected-veryhigh {
+      background-color: var(--tier-boot-badge);
+      border-color: var(--tier-boot-badge);
+      color: #FFFFFF;
+    }
+
+    .cust-tier-btn.selected-high {
+      background-color: var(--tier-high-badge);
+      border-color: var(--tier-high-badge);
+      color: #FFFFFF;
+    }
+
+    .cust-tier-btn.selected-modhigh {
+      background-color: var(--tier-mod-badge);
+      border-color: var(--tier-mod-badge);
+      color: #FFFFFF;
+    }
+
+    .cust-tier-btn.selected-neutral {
+      background-color: var(--tier-neutral-badge);
+      border-color: var(--tier-neutral-badge);
+      color: #FFFFFF;
+    }
+
+    .cust-tier-btn.selected-low {
+      background-color: var(--tier-low-badge);
+      border-color: var(--tier-low-badge);
+      color: #FFFFFF;
+    }
+
+    .cust-tier-btn.selected-break {
+      background-color: var(--tier-break-badge);
+      border-color: var(--tier-break-badge);
+      color: #FFFFFF;
+    }
+
+    .cust-note-input {
+      display: block;
+      width: 100%;
+      min-height: 96px;
+      padding: 9px 11px;
+      border-radius: 0.85rem;
+      background-color: #F0EEFC;
+      border: 1.5px solid #B9B0E6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-espresso);
+      resize: vertical;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .cust-note-input::placeholder {
+      color: #7A6A5E;
+    }
+
+    .cust-note-input:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: #1D1548;
+      box-shadow: 0 0 0 3px rgba(29, 21, 72, 0.14);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(29, 21, 72, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 32rem;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--card-ivory);
+      color: var(--ink-espresso);
+      border-radius: 1.5rem;
+      border: 2px solid var(--border-sand);
+      box-shadow: 0 24px 48px rgba(29, 21, 72, 0.35);
+    }
+
+    input[type="range"].sim-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 253, 249, 0.22);
+      outline: none;
+    }
+
+    input[type="range"].sim-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--accent-ochre);
+      border: 2px solid #1D1548;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    input[type="range"].sim-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--accent-ochre);
+      border: 2px solid #1D1548;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ========================================================================
+       USABILITY / RESPONSIVE LAYER
+       ======================================================================== */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h, 120px) + 70px); }
+    body { min-height: 100vh; min-height: 100dvh; }
+
+    :focus-visible { outline: 3px solid #1D6FA5; outline-offset: 2px; }
+    button, [role="button"] { -webkit-user-select: none; user-select: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+    html { scroll-behavior: smooth; }
+
+    /* Header respects notches / status bars */
+    .masthead-card { padding-top: env(safe-area-inset-top, 0px); }
+    .masthead-card > div.max-w-3xl { padding-left: max(0.875rem, env(safe-area-inset-left)); padding-right: max(0.875rem, env(safe-area-inset-right)); }
+
+    /* Responsive content width: phone -> tablet -> desktop */
+    .app-wrap { max-width: 48rem; margin-left: auto; margin-right: auto; }
+    @media (min-width: 1024px) { .app-wrap { max-width: 64rem; } }
+    @media (min-width: 1400px) { .app-wrap { max-width: 72rem; } }
+
+    main.app-main {
+      padding-left: max(0.875rem, env(safe-area-inset-left));
+      padding-right: max(0.875rem, env(safe-area-inset-right));
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 768px) { main.app-main { padding-bottom: 3.5rem; } }
+
+    /* Filter pills -> uniform grid */
+    .pill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    @media (min-width: 640px) { .pill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .filter-chip {
+      width: 100%;
+      min-height: 2.75rem;
+      justify-content: flex-start;
+      text-align: left;
+      line-height: 1.15;
+      border-radius: 0.9rem;
+      padding: 0.45rem 0.7rem;
+    }
+    .filter-chip > span:last-child { margin-left: auto; padding-left: 0.25rem; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .filter-chip > span:first-child:not(:only-child):not([class*="rounded-full"]) { }
+    .filter-chip .dot { width: 0.65rem; height: 0.65rem; border-radius: 9999px; flex-shrink: 0; }
+
+    .cust-tier-btn { min-height: 2.6rem; }
+
+    /* Day tabs: sticky under masthead */
+    .day-tabs-sticky {
+      position: sticky;
+      top: var(--header-h, 120px);
+      z-index: 20;
+      margin-left: -0.5rem; margin-right: -0.5rem;
+      padding: 0.5rem 0.5rem 0.4rem;
+      background: linear-gradient(180deg, rgba(246,239,226,0.98) 70%, rgba(246,239,226,0));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* View switcher: bottom bar on phones, top segmented control on tablets+ */
+    .top-view-switch { display: none; }
+    @media (min-width: 768px) { .top-view-switch { display: grid; } }
+
+	/* Change .bottom-nav grid-template-columns from repeat(2, 1fr) to repeat(3, 1fr) */
+	.bottom-nav {
+	  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+	  background: rgba(255, 253, 249, 0.96);
+	  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+	  border-top: 2px solid var(--border-sand);
+	  padding: 0.4rem max(0.6rem, env(safe-area-inset-right)) calc(0.4rem + env(safe-area-inset-bottom, 0px)) max(0.6rem, env(safe-area-inset-left));
+	  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem;
+	}
+
+	/* Interactive Site Map Viewport */
+	.map-viewport {
+	  position: relative;
+	  width: 100%;
+	  height: 56vh;
+	  min-height: 300px;
+	  max-height: 540px;
+	  overflow: hidden;
+	  background: #E8DEC8;
+	  border-radius: 1rem;
+	  border: 2px solid var(--border-sand);
+	  touch-action: none;
+	  cursor: grab;
+	  user-select: none;
+	  -webkit-user-select: none;
+	}
+	.map-viewport:active { cursor: grabbing; }
+	.map-viewport img {
+	  position: absolute;
+	  top: 0; left: 0;
+	  max-width: none;
+	  transform-origin: 0 0;
+	  will-change: transform;
+	  pointer-events: none;
+	}
+
+	/* Info / Survival Guide Accordions */
+	details.info-card {
+	  background: var(--card-ivory);
+	  border: 2px solid var(--border-sand);
+	  border-radius: 1.15rem;
+	  overflow: hidden;
+	}
+	details.info-card summary {
+	  list-style: none;
+	  cursor: pointer;
+	  padding: 0.9rem 1rem;
+	  font-weight: 900;
+	  display: flex;
+	  align-items: center;
+	  justify-content: space-between;
+	  gap: 0.75rem;
+	}
+	details.info-card summary::-webkit-details-marker { display: none; }
+	details.info-card[open] summary {
+	  border-bottom: 1px solid #E6DACB;
+	  background: #FAF4E8;
+	}
+	details.info-card .info-chevron {
+	  transition: transform 0.2s ease;
+	  font-size: 0.85rem;
+	  color: var(--ink-muted);
+	}
+	details.info-card[open] .info-chevron { transform: rotate(180deg); }
+
+    @media (min-width: 768px) { .bottom-nav { display: none; } }
+    .bottom-nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+      min-height: 3.2rem; border-radius: 0.9rem; font-size: 0.72rem; font-weight: 800;
+      color: var(--ink-muted); background: transparent; border: 2px solid transparent;
+    }
+    .bottom-nav-btn svg { width: 1.3rem; height: 1.3rem; }
+    .bottom-nav-btn.nav-active { background: #1D1548; color: #FFFFFF; }
+
+    /* Floating helpers sit above the bottom bar on phones */
+    #toastBanner { bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+    @media (min-width: 768px) { #toastBanner { bottom: 1.5rem !important; } }
+
+    #installBanner {
+      position: fixed; z-index: 35; left: 0.6rem; right: 0.6rem;
+      bottom: calc(4.9rem + env(safe-area-inset-bottom, 0px));
+      max-width: 34rem; margin: 0 auto;
+    }
+    @media (min-width: 768px) { #installBanner { bottom: 1rem; left: auto; right: 1rem; margin: 0; width: 24rem; } }
+
+    #floatingActions {
+      position: fixed; z-index: 34; right: 0.8rem;
+      bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      display: flex; align-items: center; gap: 0.5rem;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) { #floatingActions { bottom: 1.2rem; } }
+    body.has-install-banner #floatingActions {
+      bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 768px) { body.has-install-banner #floatingActions { bottom: 5.8rem; } }
+
+    #scrollTopBtn {
+      pointer-events: auto;
+      width: 2.8rem; height: 2.8rem; border-radius: 9999px;
+      background: #1D1548; color: #FFFFFF; border: 2px solid #FFB000;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(35,26,22,0.3);
+    }
+
+    #jumpNowBtn {
+      pointer-events: auto;
+      height: 2.8rem; padding: 0 0.9rem; border-radius: 9999px;
+      background: #C81E1E; color: #FFFFFF; border: 2px solid #FFB000;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 900; letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(35,26,22,0.3);
+    }
+
+    /* Card grids on wide screens */
+    .card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .card-grid > .col-span-full { grid-column: 1 / -1; }
+
+    /* Modals become bottom sheets on phones */
+    @media (max-width: 639px) {
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-card {
+        max-width: 100%; max-height: 92vh; max-height: 92dvh;
+        border-radius: 1.5rem 1.5rem 0 0; border-bottom: none;
+        padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* Live status text scrolls instead of wrapping the Time Sim button */
+    .status-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; }
+    .status-inner { display: inline-block; white-space: nowrap; will-change: transform; }
+    .status-viewport.is-overflowing {
+      -webkit-mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+    }
+    .status-viewport.is-overflowing .status-inner { animation: statusScroll var(--scroll-dur, 9s) ease-in-out infinite alternate; }
+    @keyframes statusScroll {
+      0%, 14% { transform: translateX(0); }
+      86%, 100% { transform: translateX(calc(-1 * var(--scroll-dist, 0px))); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .status-viewport { overflow-x: auto; scrollbar-width: none; }
+      .status-viewport::-webkit-scrollbar { display: none; }
+    }
+
+    /* Countdown card */
+    .countdown-card {
+      position: relative; overflow: hidden;
+      border-radius: 1.25rem; padding: 0.9rem 1rem 1rem;
+      background: linear-gradient(135deg, #1D1548 0%, #35207A 70%, #7A2479 100%);
+      color: #FFFFFF; border: 2px solid #FFB000;
+      box-shadow: 0 8px 22px rgba(29, 21, 72, 0.18);
+    }
+    .countdown-card::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+      background: linear-gradient(90deg, #C81E66 0%, #FFB000 22%, #4D7C4B 44%, #2B7A78 66%, #3B82A6 84%, #C83E37 100%);
+    }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.7rem; }
+    .cd-cell { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); border-radius: 0.9rem; padding: 0.5rem 0.2rem 0.4rem; text-align: center; }
+    .cd-num { display: block; font-family: 'Bricolage Grotesque', 'Arial Black', serif; font-weight: 900; font-size: 1.9rem; line-height: 1.05; font-variant-numeric: tabular-nums; color: #FFB000; }
+    .cd-lbl { display: block; margin-top: 0.15rem; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #DCD6FF; }
+    @media (min-width: 640px) { .cd-num { font-size: 2.6rem; } .cd-lbl { font-size: 0.7rem; } .countdown-card { padding: 1.1rem 1.4rem 1.2rem; } }
+
+    /* Stop iOS zooming into inputs */
+    @media (max-width: 767px) {
+      input[type="search"], input[type="text"], textarea { font-size: 16px !important; }
+    }
+    input[type="search"] { -webkit-appearance: none; appearance: none; }
+    .sim-range { touch-action: pan-y; }
+  #navInfoBtn,
+[data-action="open-share-qr"],
+[data-action="prompt-reset-defaults"],
+[data-action="open-share-qr"],
+[data-action="close-share-qr"],
+[data-action="close-share-qr"] { display: none !important; }
+</style>
+  <style>
+    article[data-item-id="sat-skyshow"] { cursor: pointer; }
+    #laserCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 38; }
+    #antLayer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 36; }
+    #antLayer.hidden { display: none; }
+    .ant { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer; touch-action: manipulation; filter: drop-shadow(0 0 1px rgba(255,253,249,.85)); }
+    .ant::before { content: ''; position: absolute; inset: -14px; }
+    .ant svg { transition: transform .12s ease-out, opacity .7s ease; }
+    .ant.squished { pointer-events: none; }
+    .ant.squished svg { transform: scale(1.35, .3); opacity: .85; }
+    .ant.squished .leg, .ant.squished .feel { animation-play-state: paused; }
+    .ant.squished.fade svg { opacity: 0; }
+    #antHint { position: fixed; z-index: 37; pointer-events: none; padding: 3px 9px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+      background: rgba(35,26,22,.82); color: #DCD6FF; opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; white-space: nowrap; }
+    #antHint.show { opacity: 1; transform: translateY(0); }
+    .ant svg { display: block; overflow: visible; }
+    .ant .leg { transform-origin: 0 0; animation: antLeg .22s ease-in-out infinite alternate; }
+    .ant .leg.b { animation-direction: alternate-reverse; }
+    .ant .feel { transform-origin: 0 0; animation: antFeel .7s ease-in-out infinite alternate; }
+    .ant.idle .leg { animation-play-state: paused; }
+    @keyframes antLeg { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+    @keyframes antFeel { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+  
+.masthead-card{position:relative;border-bottom:0}
+.rainbow-bar{height:14px;background:conic-gradient(from 150deg at 50% 100%,transparent 0 0),linear-gradient(135deg,#FF3D8A 25%,transparent 25%) 0 0/28px 28px,linear-gradient(225deg,#FFB000 25%,transparent 25%) 0 0/28px 28px,#19C6B1;clip-path:polygon(0 0,100% 0,100% 45%,75% 100%,50% 45%,25% 100%,0 45%)}
+html,body{background-image:linear-gradient(180deg,#E9E2FF 0,#FFE9F1 420px,#F0EEFC 900px)}
+.stage-tag{display:inline-block;padding:0 .45rem;border-radius:4px 10px 4px 10px;color:#fff;font-weight:800;background:#2F5BEA}
+.st-V{background:#C81E66}.st-D{background:#6A2BD9}.st-R{background:#00766A}
+.vibe{font-size:.74rem;color:#4B4570;margin-top:.2rem;line-height:1.4}
+</style>
+</head>
+<body>
+  <!-- ========================================================================
+       1. TOP MASTHEAD & LIVE MELBOURNE AEDT STATUS BAR
+       ======================================================================== -->
+  <div id="antLayer" class="hidden" aria-hidden="true"></div>
+
+  <header id="appHeader" class="masthead-card sticky top-0 z-30">
+    <div class="rainbow-bar"></div>
+    <div class="app-wrap max-w-3xl mx-auto px-3.5 sm:px-5 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand & Echidna Mascot -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" id="echidnaBtn" data-action="toggle-ants" aria-pressed="false" aria-label="Toggle ants" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#F0EEFC] border-2 border-[#FFB000] flex items-center justify-center shrink-0 shadow-md p-1 cursor-pointer active:scale-95 transition-transform"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1D1548"/><path d="M32 6v12M23 9l6 10M41 9l-6 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M5 30L34 24 22 50z" fill="#FF3D8A"/><path d="M59 30L30 26 44 52z" fill="#FFB000"/><path d="M14 57L32 33 51 57z" fill="#19C6B1"/></svg></button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] sm:text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#FFB000] text-[#1D1548]">BTV 26/27</span>
+              <span class="text-[11px] font-semibold text-[#DCD6FF] truncate">28 Dec 2026 – 1 Jan 2027 • Barunah Plains</span>
+            </div>
+            <h1 class="font-editorial text-lg sm:text-xl font-black leading-tight text-[#FFFFFF] truncate mt-0.5">
+              BTV Pocket Timetable
+            </h1>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Guide & Install -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-action="open-guide" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-extrabold text-[#FFFFFF] flex items-center gap-1">
+            <span>?</span>
+            <span class="hidden sm:inline">Guide</span>
+          </button>
+          <button type="button" data-action="open-share-qr" aria-label="Share app link and QR code" title="Share this app" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-[#FFFFFF] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"></path>
+            </svg>
+          </button>
+          <button type="button" id="openInstallBtn" data-action="open-install" class="px-2.5 py-2 rounded-xl bg-[#FFB000] hover:bg-[#eab308] text-[#1D1548] text-xs font-black flex items-center gap-1.5 shadow-sm">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span id="installBtnLabel">Install App</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Melbourne Clock & Simulator Strip -->
+      <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between gap-2 flex-nowrap text-xs">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span id="clockBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-extrabold text-[#FFFFFF] shrink-0 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 live-pulse-dot"></span>
+            <span id="melbourneClockText">Loading AEDT...</span>
+          </span>
+          <div id="liveStatusViewport" class="status-viewport">
+            <span id="liveStatusSummary" class="status-inner text-[11px] sm:text-xs font-semibold text-[#FFB000]">Checking stage status...</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="toggleSimDrawerBtn" data-action="toggle-sim-drawer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-[#DCD6FF]">
+            Time Sim
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Time Simulator Drawer -->
+      <div id="simDrawer" class="hidden mt-2.5 p-3 rounded-2xl bg-[#1A1310] border border-white/15">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div>
+            <div class="text-xs font-black text-[#FFB000] uppercase tracking-wider">Festival Time Simulator</div>
+            <div class="text-[11px] text-[#D8C7B6]">Preview live progress bars &amp; past set fade-out across the weekend</div>
+          </div>
+          <button type="button" id="simToggleActiveBtn" data-action="toggle-sim-active" class="px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600 text-white">
+            Enable Sim
+          </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-3">
+          <button type="button" data-action="sim-day" data-day="all" id="simDayAll" class="py-1.5 px-2 rounded-xl text-xs font-bold border border-white/20 bg-white/10 text-white">All Days</button>
+          <button type="button" data-action="sim-day" data-day="mon" id="simDayMon" class="py-1.5 px-2 rounded-xl text-xs font-bold border border-white/20 bg-white/10 text-white">Mon</button><button type="button" data-action="sim-day" data-day="tue" id="simDayTue" class="py-1.5 px-2 rounded-xl text-xs font-bold border border-white/20 bg-white/10 text-white">Tue</button><button type="button" data-action="sim-day" data-day="wed" id="simDayWed" class="py-1.5 px-2 rounded-xl text-xs font-bold border border-white/20 bg-white/10 text-white">Wed</button><button type="button" data-action="sim-day" data-day="thu" id="simDayThu" class="py-1.5 px-2 rounded-xl text-xs font-bold border border-white/20 bg-white/10 text-white">NYE</button>
+        </div>
+
+        <div class="bg-black/25 rounded-xl p-2.5 border border-white/10">
+          <div class="flex items-center justify-between text-[11px] font-bold text-[#DCD6FF] mb-1.5">
+            <span id="simRangeStart">3:00 PM</span>
+            <span id="simCurrentReadout" class="text-[#FFB000] font-black">Sat 4:10 PM</span>
+            <span id="simRangeEnd">7:00 AM+1</span>
+          </div>
+          <input type="range" id="simSlider" class="sim-range" min="0" max="1620" step="5" value="730" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. MAIN APP CONTAINER
+       ======================================================================== -->
+  <main class="app-main app-wrap pt-3.5">
+
+    <!-- Festival countdown: Gates Open -> Smoking Ceremony -->
+    <section id="countdownCard" class="countdown-card mb-3.5" aria-label="Festival countdown">
+      <div class="flex items-start justify-between gap-2 flex-wrap">
+        <div class="min-w-0">
+          <div id="cdKicker" class="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-[#FFB000]">Countdown</div>
+          <h2 id="cdTitle" class="font-editorial text-lg sm:text-2xl font-black leading-tight mt-0.5">Gates Open</h2>
+          <p id="cdSub" class="text-[11px] sm:text-xs font-semibold text-[#DCD6FF] mt-0.5">Monday, 28 December • 12:00 PM</p>
+        </div>
+        <span id="cdBadge" class="text-[10px] sm:text-[11px] font-black px-2.5 py-1 rounded-full bg-[#FFB000] text-[#1D1548]">Melbourne time (AEDT)</span>
+      </div>
+      <div class="cd-grid" role="timer" aria-live="off" aria-label="Time remaining">
+        <div class="cd-cell"><span id="cdDays" class="cd-num">0</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-cell"><span id="cdHours" class="cd-num">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-cell"><span id="cdMins" class="cd-num">00</span><span class="cd-lbl">Mins</span></div>
+        <div class="cd-cell"><span id="cdSecs" class="cd-num">00</span><span class="cd-lbl">Secs</span></div>
+      </div>
+    </section>
+
+    <!-- Primary Mode Switcher: Timetable vs Customize Tags & Notes -->
+	<div class="top-view-switch grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#E7D8C3] border border-[#D4C3AA] mb-3.5 shadow-inner">
+	  <button type="button" id="navScheduleBtn" data-action="switch-view" data-view="schedule" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition bg-[#1D1548] text-[#FFFFFF] shadow-sm">
+		Timetable &amp; My Plan
+	  </button>
+	  <button type="button" id="navCustomizeBtn" data-action="switch-view" data-view="customize" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition text-[#1D1548] hover:bg-white/50">
+		Customize Tags &amp; Notes
+	  </button>
+	  <button type="button" id="navInfoBtn" data-action="switch-view" data-view="info" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition text-[#1D1548] hover:bg-white/50">
+		Site Map &amp; Info
+	  </button>
+	</div>
+
+    <!-- ======================================================================
+         VIEW A: TIMETABLE & MY PLAN
+         ====================================================================== -->
+    <div id="scheduleView">
+
+      <!-- Day Switcher Tabs (All Days + Fri / Sat / Sun) -->
+      <div id="dayTabsBar" class="day-tabs-sticky grid grid-cols-5 gap-1.5 sm:gap-2 mb-1">
+        <button type="button" id="dayTabAll" data-action="select-day" data-day="all" class="py-2.5 px-1.5 rounded-2xl border-2 text-center transition font-extrabold text-xs sm:text-sm">
+          <div>All Days</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold opacity-85">4 days</div>
+        </button>
+        <button type="button" id="dayTabMon" data-action="select-day" data-day="mon" class="py-2.5 px-1.5 rounded-2xl border-2 text-center transition font-extrabold text-xs sm:text-sm">
+          <div>Mon</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold opacity-85">28 Dec</div>
+        </button>
+        <button type="button" id="dayTabTue" data-action="select-day" data-day="tue" class="py-2.5 px-1.5 rounded-2xl border-2 text-center transition font-extrabold text-xs sm:text-sm">
+          <div>Tue</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold opacity-85">29 Dec</div>
+        </button>
+        <button type="button" id="dayTabWed" data-action="select-day" data-day="wed" class="py-2.5 px-1.5 rounded-2xl border-2 text-center transition font-extrabold text-xs sm:text-sm">
+          <div>Wed</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold opacity-85">30 Dec</div>
+        </button>
+        <button type="button" id="dayTabThu" data-action="select-day" data-day="thu" class="py-2.5 px-1.5 rounded-2xl border-2 text-center transition font-extrabold text-xs sm:text-sm">
+          <div>NYE</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold opacity-85">31 Dec</div>
+        </button>
+        </div>
+<div class="flex flex-wrap gap-1.5 my-2" role="group" aria-label="Stage"><button type="button" data-action="select-stage" data-stage="all" class="filter-chip active-all">All stages</button><button type="button" data-action="select-stage" data-stage="V" class="filter-chip">Valley</button><button type="button" data-action="select-stage" data-stage="D" class="filter-chip">Dance Dome</button><button type="button" data-action="select-stage" data-stage="R" class="filter-chip">Dr Dan’s</button><button type="button" data-action="select-stage" data-stage="X" class="filter-chip">Downtown</button></div>
+
+      <!-- Unified Legend & Multi-Select Filter Bar -->
+      <section class="bg-[#FFFFFF] rounded-2xl border border-[#CFC8F0] p-3 mb-3.5 shadow-sm" aria-label="Priority Legend and Multi-Select Filters">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-black uppercase tracking-wider text-[#4B4570]">
+            Filter &amp; Legend (Tap multiple)
+          </span>
+          <div class="flex items-center gap-1.5">
+            <span id="myPlanCounter" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#F0EEFC] border border-[#CFC8F0] text-[#1D1548]">
+              0 Ticked
+            </span>
+            <button type="button" id="toggleFiltersBtn" data-action="toggle-filters" aria-expanded="true" aria-controls="legendFilterGrid" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#1D1548] text-[#FFFFFF]">
+              Filters
+            </button>
+          </div>
+        </div>
+
+        <div id="legendFilterGrid" class="pill-grid hidden">
+          <button type="button" data-action="toggle-filter" data-filter="all" id="chip-all" class="filter-chip active-all">
+            <span>All Sets</span>
+            <span id="count-all" class="opacity-80">(44)</span>
+          </button>
+
+          <button type="button" data-action="toggle-filter" data-filter="ticked" id="chip-ticked" class="filter-chip">
+            <span>✓ My Ticked</span>
+            <span id="count-ticked" class="opacity-80">(0)</span>
+          </button>
+
+          <button type="button" data-action="toggle-filter" data-filter="veryhigh" id="chip-veryhigh" class="filter-chip">
+            <span class="dot" style="background:#B45309"></span>
+            <span>Must See (1 max)</span>
+            <span id="count-veryhigh" class="opacity-80">(1)</span>
+          </button>
+
+          <button type="button" data-action="toggle-filter" data-filter="high" id="chip-high" class="filter-chip">
+            <span class="dot" style="background:#0F766E"></span>
+            <span>Front &amp; Centre</span>
+            <span id="count-high" class="opacity-80">(0)</span>
+          </button>
+
+          <button type="button" data-action="toggle-filter" data-filter="modhigh" id="chip-modhigh" class="filter-chip">
+            <span class="dot" style="background:#1D6FA5"></span>
+            <span>Worth a Wander</span>
+            <span id="count-modhigh" class="opacity-80">(0)</span>
+          </button>
+
+          <button type="button" data-action="toggle-filter" data-filter="neutral" id="chip-neutral" class="filter-chip">
+            <span class="dot" style="background:#6B5E57"></span>
+            <span>Maybe / Wildcard</span>
+            <span id="count-neutral" class="opacity-80">(0)</span>
+          </button>
+
+          <button type="button" data-action="toggle-filter" data-filter="low" id="chip-low" class="filter-chip">
+            <span class="dot" style="background:#B91C1C"></span>
+            <span>Not My Vibe</span>
+            <span id="count-low" class="opacity-80">(0)</span>
+          </button>
+
+          <button type="button" data-action="toggle-filter" data-filter="break" id="chip-break" class="filter-chip">
+            <span class="dot" style="background:#3F6212"></span>
+            <span>Festival Traditions</span>
+            <span id="count-break" class="opacity-80">(0)</span>
+          </button>
+        </div>
+
+        <!-- Search Input inside Schedule -->
+        <div class="mt-2.5 relative">
+          <input
+            type="search"
+            id="scheduleSearchInput"
+            placeholder="Search artist, genre, or note..."
+            class="w-full pl-3.5 pr-9 py-2 rounded-xl bg-[#F0EEFC] border border-[#CFC8F0] text-xs sm:text-sm font-semibold text-[#1D1548] placeholder-[#7A6A5E] focus:outline-none focus:border-[#1D1548]"
+          />
+          <button type="button" id="clearScheduleSearchBtn" data-action="clear-schedule-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-black px-1.5 py-0.5 rounded bg-[#CFC8F0] text-[#1D1548]">
+            ✕
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Day Banner -->
+      <div class="mb-3 px-3.5 py-2.5 rounded-2xl bg-[#E3DFF8] border border-[#CFC8F0]">
+        <h2 id="dayHeadingTitle" class="font-editorial text-base sm:text-lg font-black text-[#1D1548]">
+          All Days — Full Weekend (28 Dec 2026 – 1 Jan 2027)
+        </h2>
+        <p id="dayHeadingSubtitle" class="text-xs font-medium text-[#4B4570] mt-0.5">
+          Official BTV 26/27 running order at the Barunah Plains, Hesse
+        </p>
+      </div>
+
+      <!-- Rendered Set Cards Container -->
+      <div id="scheduleListContainer" class="card-grid"></div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW B: CUSTOMIZE TAGS & NOTES
+         ====================================================================== -->
+    <div id="customizeView" class="hidden">
+      <section class="bg-[#FFFFFF] rounded-2xl border border-[#CFC8F0] p-4 mb-3.5 shadow-sm">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <h2 class="font-editorial text-lg font-black text-[#1D1548]">Customize Your Vibe &amp; Notes</h2>
+            <p class="text-xs text-[#4B4570] mt-0.5">
+              Everything saves locally on your device. Only <strong>1 act</strong> can hold <strong>Must See</strong> across the whole weekend.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full sm:w-auto">
+            <button type="button" data-action="prompt-blank-slate" class="px-3 py-2 rounded-xl bg-[#F0EEFC] hover:bg-[#E3DFF8] border border-[#C7B69E] text-xs font-extrabold text-[#1D1548]">
+              Clear All Tags (Blank Slate)
+            </button>
+            <button type="button" data-action="prompt-reset-defaults" class="px-3 py-2 rounded-xl bg-[#1D1548] hover:bg-[#35207A] text-xs font-extrabold text-[#FFFFFF]">
+              Apply DookScremp's Picks
+            </button>
+          </div>
+        </div>
+
+        <!-- Search inside Customize -->
+        <div class="mt-3 relative">
+          <input
+            type="search"
+            id="customSearchInput"
+            placeholder="Filter artists or genres to edit..."
+            class="w-full pl-3.5 pr-9 py-2 rounded-xl bg-[#F0EEFC] border border-[#CFC8F0] text-xs sm:text-sm font-semibold text-[#1D1548] placeholder-[#7A6A5E] focus:outline-none focus:border-[#1D1548]"
+          />
+          <button type="button" id="clearCustomSearchBtn" data-action="clear-custom-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-black px-1.5 py-0.5 rounded bg-[#CFC8F0] text-[#1D1548]">
+            ✕
+          </button>
+        </div>
+
+        <!-- Day Filter inside Customize View -->
+        <div class="mt-3 pt-3 border-t border-[#E6DACB]">
+          <span class="block text-[11px] font-black uppercase tracking-wider text-[#4B4570] mb-1.5">Filter Day:</span>
+          <div class="pill-grid">
+          <button type="button" data-action="custom-day-filter" data-day="all" id="custFilter-all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#1D1548] text-white">All Days (44)</button>
+          <button type="button" data-action="custom-day-filter" data-day="mon" id="custFilter-mon" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F0EEFC] text-[#1D1548] border border-[#CFC8F0]">Mon</button><button type="button" data-action="custom-day-filter" data-day="tue" id="custFilter-tue" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F0EEFC] text-[#1D1548] border border-[#CFC8F0]">Tue</button><button type="button" data-action="custom-day-filter" data-day="wed" id="custFilter-wed" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F0EEFC] text-[#1D1548] border border-[#CFC8F0]">Wed</button><button type="button" data-action="custom-day-filter" data-day="thu" id="custFilter-thu" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F0EEFC] text-[#1D1548] border border-[#CFC8F0]">NYE</button>
+          </div>
+        </div>
+
+        <!-- Share / Backup & Import JSON Code Panel -->
+        <div class="mt-3 pt-3 border-t border-[#E6DACB]">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-xs sm:text-sm font-black text-[#1D1548]">Share / Backup JSON Code</h3>
+              <p class="text-[11px] text-[#4B4570]">
+                Share your custom tags, notes &amp; ticked lineup with your crew, or paste a friend's JSON code below.
+              </p>
+            </div>
+            <button type="button" id="toggleSharePanelBtn" data-action="toggle-share-panel" class="px-3 py-1.5 rounded-xl bg-[#2B7A78] hover:bg-[#226260] text-white text-xs font-extrabold shadow-sm">
+              Show Share / Import Code
+            </button>
+          </div>
+
+          <div id="shareJsonPanel" class="hidden mt-3 p-3 rounded-2xl bg-[#F0EEFC] border border-[#B9B0E6] space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="shareJsonTextarea" class="text-[11px] font-black text-[#1D1548] uppercase tracking-wider">
+                  Your Export Code (or Paste Friend's JSON Here):
+                </label>
+                <span class="text-[10px] font-bold text-[#4B4570]">Key: btv27_v1</span>
+              </div>
+              <textarea
+                id="shareJsonTextarea"
+                rows="4"
+                placeholder='{"app":"btv-2027","ticks":[...],"custom":{...}}'
+                class="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#B9B0E6] font-mono text-[11px] leading-snug text-[#1D1548] focus:outline-none focus:border-[#1D1548] resize-y"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" data-action="refresh-share-json" class="px-3 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E3DFF8] border border-[#C7B69E] text-xs font-extrabold text-[#1D1548]">
+                Generate My Code
+              </button>
+              <button type="button" id="copyShareJsonBtn" data-action="copy-share-json" class="px-3 py-2 rounded-xl bg-[#1D1548] hover:bg-[#35207A] text-xs font-extrabold text-[#FFFFFF] shadow-sm">
+                Copy Share Code
+              </button>
+              <button type="button" id="nativeShareJsonBtn" data-action="native-share-json" class="hidden px-3 py-2 rounded-xl bg-[#1D6FA5] hover:bg-[#175985] text-xs font-extrabold text-white shadow-sm">
+                Share via App...
+              </button>
+              <button type="button" data-action="import-share-json" class="px-3.5 py-2 rounded-xl bg-[#4D7C4B] hover:bg-[#3D633B] text-xs font-black text-white shadow-sm">
+                Load / Import JSON Code
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rendered Customizer Cards -->
+      <div id="customizeListContainer" class="card-grid"></div>
+    </div>
+
+	<!-- ======================================================================
+		 VIEW C: SITE MAP & SURVIVAL GUIDE
+		 ====================================================================== -->
+	<div id="infoView" class="hidden space-y-3.5">
+
+	  <!-- Interactive Site Map Card -->
+	  <section class="bg-[#FFFFFF] rounded-2xl border border-[#CFC8F0] p-3.5 sm:p-4 shadow-sm">
+		<div class="flex items-start justify-between gap-2 flex-wrap mb-2.5">
+		  <div>
+			<span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#4D7C4B] text-white">Offline Map</span>
+			<h2 class="font-editorial text-lg sm:text-xl font-black text-[#1D1548] mt-1">Barunah Plains, Hesse Map</h2>
+			<p class="text-xs text-[#4B4570]">Pinch or use buttons to zoom • Drag to pan • Double-tap to zoom in/reset</p>
+		  </div>
+		  <div class="flex items-center gap-1.5 shrink-0">
+			<button type="button" data-action="map-zoom-out" aria-label="Zoom out map" class="w-9 h-9 rounded-xl bg-[#F0EEFC] hover:bg-[#E3DFF8] border border-[#CFC8F0] font-black text-base text-[#1D1548]">−</button>
+			<button type="button" data-action="map-reset" class="px-2.5 h-9 rounded-xl bg-[#F0EEFC] hover:bg-[#E3DFF8] border border-[#CFC8F0] text-xs font-extrabold text-[#1D1548]">Fit</button>
+			<button type="button" data-action="map-zoom-in" aria-label="Zoom in map" class="w-9 h-9 rounded-xl bg-[#F0EEFC] hover:bg-[#E3DFF8] border border-[#CFC8F0] font-black text-base text-[#1D1548]">+</button>
+			<button type="button" data-action="open-map-fullscreen" class="px-3 h-9 rounded-xl bg-[#1D1548] text-[#FFFFFF] text-xs font-black">Full Screen</button>
+		  </div>
+		</div>
+
+		<div id="siteMapViewport" class="map-viewport" aria-label="Interactive Meredith site map">
+		  <img id="siteMapImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Beyond The Valley Site Map showing Supernatural Amphitheatre, campgrounds, Pink Flamingo Bar, Eric's Bar, First Aid, Food, and Gates" />
+		</div>
+
+		<!-- Quick Camp & Landmark Legend from the Map -->
+		<div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+		  <div class="p-2 rounded-xl bg-[#F0EEFC] border border-[#E2D4BE]">
+			<strong class="block text-[#1D1548]">Campgrounds (North / West)</strong>
+			<span class="text-[#4B4570]">Bush Camp, Kevin Hill, Mulwaverley, Tom's Forest, Serenity</span>
+		  </div>
+		  <div class="p-2 rounded-xl bg-[#F0EEFC] border border-[#E2D4BE]">
+			<strong class="block text-[#1D1548]">Campgrounds (South / East)</strong>
+			<span class="text-[#4B4570]">Blue Gums, Outer Space, North Pines, South Pines, East Pines</span>
+		  </div>
+		  <div class="p-2 rounded-xl bg-[#F0EEFC] border border-[#E2D4BE] col-span-2 sm:col-span-1">
+			<strong class="block text-[#1D1548]">Barunah Plains Precinct</strong>
+			<span class="text-[#4B4570]">Amphitheatre, Pink Flamingo Bar, Eric's Bar, Food, Merch &amp; Info</span>
+		  </div>
+		</div>
+	  </section>
+
+	  <!-- Meredith Survival Guide & Key Info -->
+	  <section class="space-y-2.5" aria-label="Meredith Survival Guide">
+		<div class="px-1">
+		  <h2 class="font-editorial text-lg font-black text-[#1D1548]">Sup' Survival Guide &amp; Key Info</h2>
+		  <p class="text-xs text-[#4B4570]">Saved offline so you have festival rules, safety contacts &amp; traditions on the hill.</p>
+		</div>
+
+		<details class="info-card" open>
+		  <summary class="text-sm text-[#1D1548]">
+			<span>1. Key Weekend Times &amp; Traditions</span>
+			<span class="info-chevron">▼</span>
+		  </summary>
+		  <div class="p-3.5 sm:p-4 text-xs sm:text-sm text-[#2E2860] space-y-2 leading-relaxed">
+			<ul class="list-disc pl-4 space-y-1.5">
+			  <li><strong>Gates Open:</strong> Friday 11 Dec at 8:00 AM. Arrive early to claim flat ground and set up before the afternoon heat.</li>
+			  <li><strong>Smoking Ceremony &amp; Welcome to Country:</strong> Friday 3:10 PM &amp; Saturday 11:30 AM in the Sup'.</li>
+			  <li><strong>Silence Wedge (Quiet Hours):</strong> Sat 3:50 AM–8:45 AM &amp; Sun 3:40 AM–9:30 AM — turn off camp speakers and let the hillside sleep.</li>
+			  <li><strong>Master Song Tai Chi:</strong> Saturday 8:45 AM &amp; Sunday 9:30 AM in the Amphitheatre.</li>
+			  <li><strong>The Meredith Sky Show:</strong> Saturday 10:15 PM — followed immediately by Must See pick (D Train &amp; Mondo Freaks).</li>
+			  <li><strong>The Meredith Gift:</strong> Sunday 12:15 PM — annual naked footrace around the Sup' track.</li>
+			  <li><strong>Gates Close:</strong> Sunday 13 Dec at 5:30 PM. Pack out every scrap of rubbish ("No Trace").</li>
+			</ul>
+		  </div>
+		</details>
+
+		<details class="info-card">
+		  <summary class="text-sm text-[#1D1548]">
+			<span>2. No Glass, BYO &amp; Hydration Rules</span>
+			<span class="info-chevron">▼</span>
+		  </summary>
+		  <div class="p-3.5 sm:p-4 text-xs sm:text-sm text-[#2E2860] space-y-2 leading-relaxed">
+			<ul class="list-disc pl-4 space-y-1.5">
+			  <li><strong>Strict No-Glass Policy:</strong> Zero glass anywhere on site (including stubbies, wine/spirit bottles, jars, and mirrors). Cars are searched at the Gate; decant everything into cans, casks, or plastic beforehand.</li>
+			  <li><strong>BYO &amp; Bars:</strong> BYO alcohol is welcome everywhere, including inside the Supernatural Amphitheatre. Pink Flamingo Bar and Eric's Bar operate on site (EFTPOS available, bring backup cash in case cellular links drop).</li>
+			  <li><strong>Free Drinking Water:</strong> Refill stations are marked with tap icons near Food, Bars, and campground hubs.</li>
+			</ul>
+		  </div>
+		</details>
+
+		<details class="info-card">
+		  <summary class="text-sm text-[#1D1548]">
+			<span>3. Medical, Safety &amp; Zero-Reception Tips</span>
+			<span class="info-chevron">▼</span>
+		  </summary>
+		  <div class="p-3.5 sm:p-4 text-xs sm:text-sm text-[#2E2860] space-y-2 leading-relaxed">
+			<ul class="list-disc pl-4 space-y-1.5">
+			  <li><strong>First Aid &amp; Safe Space:</strong> 24-hour St John / Medical and Welfare tent sits on the main track between the Sup' and Bush Camp / Kevin Hill. Look for the red cross on the map.</li>
+			  <li><strong>Look After Each Other ("No Dickheads"):</strong> Meredith runs on community care. Check on neighbours, share shade, and alert crew in hi-vis if anyone needs support.</li>
+			  <li><strong>Offline Crew Meetups:</strong> Phone reception is unreliable once the valley fills up. Pick a physical camp landmark (e.g., <em>Pink Flamingo Bar right side</em> or <em>Top of the Hill by the Info Tent</em>) and a set time before splitting up.</li>
+			</ul>
+		  </div>
+		</details>
+
+		<details class="info-card">
+		  <summary class="text-sm text-[#1D1548]">
+			<span>4. Weather, Couches &amp; Camp Checklist</span>
+			<span class="info-chevron">▼</span>
+		  </summary>
+		  <div class="p-3.5 sm:p-4 text-xs sm:text-sm text-[#2E2860] space-y-2 leading-relaxed">
+			<ul class="list-disc pl-4 space-y-1.5">
+			  <li><strong>Four Seasons in One Day:</strong> Meredith sits on an exposed volcanic plain—pack heavy thermals/beanie for 5°C nights alongside sunscreen, a wide-brim hat, and wet-weather gear.</li>
+			  <li><strong>Amphitheatre Etiquette:</strong> Camp chairs and couches belong behind the marked perimeter line so standing/dancing space near the stage stays open.</li>
+			  <li><strong>No Fires or Generators:</strong> Total fire ban rules apply—no campfires, candles, fireworks, or private generators.</li>
+			</ul>
+		  </div>
+		</details>
+	  </section>
+	</div>
+
+    <!-- ======================================================================
+         3. EDITORIAL FOOTER
+         ====================================================================== -->
+    <footer class="mt-8 pt-5 border-t border-[#D4C3AA] text-center text-xs text-[#4B4570] space-y-1.5">
+      <p class="font-extrabold text-[#1D1548]">
+        Beyond The Valley 2026/27 • Barunah Plains, Hesse • 28 Dec 2026 – 1 Jan 2027
+      </p>
+      <p>
+        100% offline local storage • Built by <strong>DookScremp</strong> for the Sup' hill 🦔
+      </p>
+      <p class="pt-1">
+        <button type="button" data-action="open-share-qr" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1D1548] hover:bg-[#35207A] border border-[#1D1548] font-extrabold text-[#FFFFFF] shadow-sm transition">
+          <span>📲</span>
+          <span>Share this app (QR code)</span>
+        </button>
+      </p>
+      <p class="pt-1">
+        <a href="https://paypal.me/dookscremp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E3DFF8] border border-[#CFC8F0] font-extrabold text-[#1D1548] shadow-sm transition">
+          <span>🥾</span>
+          <span>Shout DookScremp a Sup' tinny (PayPal)</span>
+        </a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Bottom navigation (phones) -->
+	<nav class="bottom-nav" aria-label="Main views">
+	  <button type="button" data-action="switch-view" data-view="schedule" class="bottom-nav-btn nav-active" id="bottomNavSchedule">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg>
+		<span>Timetable</span>
+	  </button>
+	  <button type="button" data-action="switch-view" data-view="customize" class="bottom-nav-btn" id="bottomNavCustomize">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
+		<span>Tags &amp; Notes</span>
+	  </button>
+	  <button type="button" data-action="switch-view" data-view="info" class="bottom-nav-btn" id="bottomNavInfo">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+		<span>Map &amp; Info</span>
+	  </button>
+	</nav>
+
+  <!-- Install banner -->
+  <div id="installBanner" class="hidden rounded-2xl bg-[#1D1548] text-[#FFFFFF] border-2 border-[#FFB000] shadow-2xl p-3 flex items-center gap-3" role="region" aria-label="Install app">
+    <div class="min-w-0 flex-1">
+      <div id="installBannerTitle" class="text-xs font-black">Install for offline festival use</div>
+      <div id="installBannerSub" class="text-[11px] text-[#DCD6FF] leading-snug">Works with zero reception.</div>
+    </div>
+    <button type="button" data-action="open-install" class="px-3.5 py-2.5 rounded-xl bg-[#FFB000] text-[#1D1548] text-xs font-black shrink-0">Install</button>
+    <button type="button" data-action="dismiss-install-banner" aria-label="Dismiss install banner" class="w-8 h-8 rounded-full bg-white/10 text-sm font-black shrink-0">✕</button>
+  </div>
+
+  <div id="floatingActions">
+    <button type="button" id="scrollTopBtn" data-action="scroll-top" class="hidden" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <button type="button" id="jumpNowBtn" data-action="jump-now" class="hidden" aria-label="Jump to live set">
+      <span class="w-2 h-2 rounded-full bg-white live-pulse-dot" aria-hidden="true"></span>
+      <span>Jump to Live</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       4. TOAST NOTIFICATION BANNER
+       ======================================================================== -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md px-4 py-3 rounded-2xl bg-[#1D1548] text-[#FFFFFF] border-2 border-[#FFB000] shadow-2xl text-xs sm:text-sm font-bold text-center">
+    Saved!
+  </div>
+
+  <!-- ========================================================================
+       5. CUSTOM IN-APP CONFIRMATION MODAL (BLANK SLATE & RESET DEFAULTS)
+       ======================================================================== -->
+  <div id="confirmActionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="confirmModalTitle" class="font-editorial text-lg sm:text-xl font-black text-[#1D1548]">
+          Confirm Action
+        </h3>
+        <button type="button" data-action="close-confirm-modal" class="w-8 h-8 rounded-full bg-[#F0EEFC] hover:bg-[#E3DFF8] font-black text-sm text-[#1D1548]">
+          ✕
+        </button>
+      </div>
+      <p id="confirmModalBody" class="text-xs sm:text-sm text-[#4B4570] mt-2.5 leading-relaxed">
+        Are you sure?
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" data-action="close-confirm-modal" class="px-4 py-2.5 rounded-xl bg-[#F0EEFC] hover:bg-[#E3DFF8] border border-[#CFC8F0] text-xs sm:text-sm font-extrabold text-[#1D1548]">
+          Cancel
+        </button>
+        <button type="button" id="confirmModalProceedBtn" data-action="execute-confirmed-action" class="px-4 py-2.5 rounded-xl bg-[#C81E66] hover:bg-[#8E2E23] text-xs sm:text-sm font-black text-[#FFFFFF] shadow-sm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. INSTRUCTIONS / GUIDE MODAL
+       ======================================================================== -->
+  <div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#CFC8F0]">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#FFB000] text-[#1D1548]">BTV 26/27</span>
+          <h3 id="guideModalTitle" class="font-editorial text-xl font-black text-[#1D1548] mt-1">
+            How to Use BTV Planner
+          </h3>
+        </div>
+        <button type="button" data-action="close-guide" class="w-8 h-8 rounded-full bg-[#F0EEFC] hover:bg-[#E3DFF8] font-black text-sm text-[#1D1548]">
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-3.5 space-y-3.5 text-xs sm:text-sm text-[#1D1548] leading-relaxed">
+        <div>
+          <h4 class="font-black text-sm mb-1">1. Color-Coded Priority System</h4>
+          <ul class="space-y-1.5 text-xs text-[#4A3D36]">
+            <li><strong>Must See (1 Max — Amber):</strong> Your single unmissable set of the entire weekend. Only 1 act can hold Must See at a time.</li>
+            <li><strong>Front &amp; Centre (Teal):</strong> Strong musical matches worth catching on the hill.</li>
+            <li><strong>Worth a Wander (Sky Blue):</strong> Fun, high-energy, or solid groove sets worth checking out.</li>
+            <li><strong>Maybe / Wildcard (Sand):</strong> Unrated acts (blank slate) or open-minded wildcards.</li>
+            <li><strong>Not My Vibe (Crimson):</strong> Harsh or low-fit sets—ideal camp/food breaks.</li>
+            <li><strong>Festival Traditions (Sage Green):</strong> Smoking Ceremony, Welcome to Country, Housekeeping, Silence Wedge quiet hours, Master Song Tai Chi, Meredith Sky Show, The Meredith Gift &amp; Gates Close.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-black text-sm mb-1">2. Build Your Weekend Plan</h4>
+          <p class="text-xs text-[#4A3D36]">
+            Tap the square checkbox on the right of any card to tick sets into <strong>My Ticked</strong>, then use the filter chips at the top (you can select multiple tags at once) to view your personal clash-free run sheet.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-black text-sm mb-1">3. Make It Yours &amp; Share</h4>
+          <p class="text-xs text-[#4A3D36]">
+            Switch to <strong>Customize Tags &amp; Notes</strong> to start from a blank slate (the default) or tap <strong>Apply DookScremp's Picks</strong>, re-tag artists, write multi-line camp notes, or export/import JSON codes with your crew. Everything saves offline on your phone.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-[#CFC8F0] flex justify-end">
+        <button type="button" data-action="close-guide" class="px-5 py-2.5 rounded-xl bg-[#1D1548] text-[#FFFFFF] text-xs sm:text-sm font-black">
+          Got It — Back to Timetable
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       7. DEVICE-AWARE INSTALL PWA MODAL
+       ======================================================================== -->
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#CFC8F0]">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#2B7A78] text-white">
+            <span>●</span>
+            <span>100% Offline Ready</span>
+          </span>
+          <h3 id="installModalTitle" class="font-editorial text-xl font-black text-[#1D1548] mt-1">
+            Install Offline App
+          </h3>
+          <p class="text-[11px] text-[#4B4570] mt-0.5">
+            Saves all sets &amp; your custom tags locally on your device for zero-signal use.
+          </p>
+        </div>
+        <button type="button" id="closeInstallBtn" data-action="close-install" aria-label="Close Install Modal" class="w-8 h-8 rounded-full bg-[#F0EEFC] hover:bg-[#E3DFF8] font-black text-base text-[#1D1548] flex items-center justify-center shrink-0">
+          ×
+        </button>
+      </div>
+
+      <!-- Native 1-Tap Prompt Banner -->
+      <div id="nativePromptWrap" class="hidden mt-3.5 p-3.5 rounded-2xl bg-[#FEF6E6] border-2 border-[#D97706]">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-black text-[#B45309] uppercase tracking-wider">1-Tap Direct Install Ready</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#B45309] text-white">Offline PWA</span>
+        </div>
+        <p class="text-xs text-[#2E2860] mb-2.5">
+          Your browser supports direct Home Screen installation with full offline caching.
+        </p>
+        <button type="button" id="triggerNativeInstallBtn" data-action="trigger-native-install" class="w-full py-2.5 px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-black text-xs sm:text-sm shadow-sm">
+          Install BTV 26/27 Now
+        </button>
+      </div>
+
+      <!-- Device & Browser Switcher Tabs -->
+      <div class="mt-3.5">
+        <div id="installDetected" class="mb-2 px-3 py-2 rounded-xl bg-[#EFF9F8] border border-[#0F766E] text-xs font-extrabold text-[#0F766E]">Detecting your browser…</div>
+        <div class="text-[10px] font-black uppercase tracking-wider text-[#4B4570] mb-1.5">
+          Not right? Pick your browser / device:
+        </div>
+        <div id="installEnvTabs" class="pill-grid">
+          <button type="button" data-action="switch-install-env" data-env="ios-safari" id="envTab-ios-safari" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548]">iPhone / iPad Safari</button>
+          <button type="button" data-action="switch-install-env" data-env="ios-other" id="envTab-ios-other" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548]">iOS Chrome / Other</button>
+          <button type="button" data-action="switch-install-env" data-env="android-chrome" id="envTab-android-chrome" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548]">Android Chrome / Edge</button>
+          <button type="button" data-action="switch-install-env" data-env="samsung-other" id="envTab-samsung-other" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548]">Samsung / Firefox</button>
+          <button type="button" data-action="switch-install-env" data-env="desktop" id="envTab-desktop" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548]">Desktop Chrome / Edge</button>
+          <button type="button" data-action="switch-install-env" data-env="desktop-other" id="envTab-desktop-other" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548]">Mac Safari / Firefox</button>
+          <button type="button" data-action="switch-install-env" data-env="inapp" id="envTab-inapp" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548]">FB / Insta / In-App</button>
+        </div>
+      </div>
+
+      <div id="installInstructionsBody" class="mt-3 space-y-3 text-xs sm:text-sm text-[#1D1548] leading-relaxed"></div>
+
+      <div class="mt-5 pt-3 border-t border-[#CFC8F0] flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-[#4D7C4B]">✓ Offline cache active</span>
+        <button type="button" data-action="close-install" class="px-5 py-2.5 rounded-xl bg-[#1D1548] text-[#FFFFFF] text-xs sm:text-sm font-black">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+	<!-- ========================================================================
+	     SHARE APP / QR CODE MODAL (static inline SVG, works with zero signal)
+	     ======================================================================== -->
+	<div id="shareQrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareQrTitle">
+	  <div class="modal-card p-5 sm:p-6">
+		<div class="flex items-start justify-between gap-3 pb-3 border-b border-[#CFC8F0]">
+		  <div>
+			<span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#FFB000] text-[#1D1548]">BTV 26/27</span>
+			<h3 id="shareQrTitle" class="font-editorial text-xl font-black text-[#1D1548] mt-1">Share this app</h3>
+			<p class="text-[11px] text-[#4B4570] mt-0.5">Get your crew to scan this with their phone camera.</p>
+		  </div>
+		  <button type="button" data-action="close-share-qr" aria-label="Close share dialog" class="w-8 h-8 rounded-full bg-[#F0EEFC] hover:bg-[#E3DFF8] font-black text-base text-[#1D1548] flex items-center justify-center shrink-0">×</button>
+		</div>
+
+		<div class="mt-4 flex justify-center">
+		  <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden bg-white border-2 border-[#1D1548] shadow-md">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code linking to https://dookscremp.github.io/mmf26/" shape-rendering="crispEdges" class="w-full h-full block"><rect width="37" height="37" fill="#FFFFFF"/><path fill="#1D1548" d="M4 4h7v1h-7zM13 4h2v1h-2zM17 4h2v1h-2zM20 4h4v1h-4zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h2v1h-2zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM17 7h3v1h-3zM22 7h3v1h-3zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM19 9h6v1h-6zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM15 11h1v1h-1zM17 11h2v1h-2zM20 11h4v1h-4zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM14 12h3v1h-3zM18 12h4v1h-4zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM5 13h4v1h-4zM11 13h2v1h-2zM14 13h2v1h-2zM18 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h3v1h-3zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h2v1h-2zM17 14h1v1h-1zM20 14h3v1h-3zM26 14h2v1h-2zM30 14h3v1h-3zM4 15h2v1h-2zM9 15h1v1h-1zM11 15h4v1h-4zM20 15h2v1h-2zM24 15h1v1h-1zM26 15h3v1h-3zM31 15h1v1h-1zM4 16h5v1h-5zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h2v1h-2zM21 16h2v1h-2zM24 16h3v1h-3zM29 16h1v1h-1zM31 16h2v1h-2zM5 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h2v1h-2zM24 17h3v1h-3zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h2v1h-2zM7 18h4v1h-4zM13 18h2v1h-2zM18 18h1v1h-1zM20 18h2v1h-2zM24 18h1v1h-1zM26 18h2v1h-2zM29 18h1v1h-1zM31 18h2v1h-2zM4 19h3v1h-3zM11 19h2v1h-2zM15 19h1v1h-1zM17 19h2v1h-2zM21 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h2v1h-2zM31 19h1v1h-1zM4 20h2v1h-2zM7 20h8v1h-8zM16 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM23 20h4v1h-4zM29 20h1v1h-1zM31 20h2v1h-2zM8 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM10 22h6v1h-6zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h2v1h-2zM31 22h2v1h-2zM5 23h2v1h-2zM11 23h1v1h-1zM13 23h1v1h-1zM20 23h4v1h-4zM25 23h2v1h-2zM28 23h2v1h-2zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h6v1h-6zM15 24h1v1h-1zM20 24h2v1h-2zM24 24h5v1h-5zM12 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h10v1h-10zM24 27h1v1h-1zM28 27h2v1h-2zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h1v1h-1zM18 28h5v1h-5zM24 28h5v1h-5zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM27 29h2v1h-2zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h3v1h-3zM18 31h7v1h-7zM27 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h3v1h-3zM17 32h5v1h-5zM23 32h6v1h-6zM31 32h2v1h-2z"/></svg>
+		  </div>
+		</div>
+
+		<p class="mt-3 text-center text-xs sm:text-sm font-extrabold text-[#1D1548] break-all select-all">dookscremp.github.io/mmf26</p>
+
+		<div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+		  <button type="button" id="copyShareLinkBtn" data-action="copy-share-link" class="px-4 py-2.5 rounded-xl bg-[#1D1548] hover:bg-[#35207A] text-xs sm:text-sm font-black text-[#FFFFFF] shadow-sm">Copy Link</button>
+		  <button type="button" id="nativeShareLinkBtn" data-action="native-share-link" class="hidden px-4 py-2.5 rounded-xl bg-[#1D6FA5] hover:bg-[#175985] text-xs sm:text-sm font-black text-white shadow-sm">Share via App…</button>
+		</div>
+
+		<div class="mt-5 pt-3 border-t border-[#CFC8F0] flex justify-end">
+		  <button type="button" data-action="close-share-qr" class="px-5 py-2.5 rounded-xl bg-[#F0EEFC] hover:bg-[#E3DFF8] border border-[#CFC8F0] text-xs sm:text-sm font-black text-[#1D1548]">Close</button>
+		</div>
+	  </div>
+	</div>
+
+	<div id="mapFullscreenModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Full screen site map">
+	  <div class="w-full h-full max-w-5xl max-h-[94vh] bg-[#1D1548] rounded-2xl border-2 border-[#FFB000] flex flex-col overflow-hidden shadow-2xl">
+		<div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#1D1548] text-[#FFFFFF] border-b border-white/15">
+		  <span class="font-editorial text-sm sm:text-base font-black">BTV 26/27 Site Map</span>
+		  <div class="flex items-center gap-1.5">
+			<button type="button" data-action="fs-map-zoom-out" class="w-8 h-8 rounded-lg bg-white/15 font-black text-sm">−</button>
+			<button type="button" data-action="fs-map-reset" class="px-2.5 h-8 rounded-lg bg-white/15 text-xs font-extrabold">Fit</button>
+			<button type="button" data-action="fs-map-zoom-in" class="w-8 h-8 rounded-lg bg-white/15 font-black text-sm">+</button>
+			<button type="button" data-action="close-map-fullscreen" class="ml-1 px-3 h-8 rounded-lg bg-[#FFB000] text-[#1D1548] text-xs font-black">Done</button>
+		  </div>
+		</div>
+		<div id="fsMapViewport" class="map-viewport flex-1 !h-auto !max-h-none !rounded-none !border-0">
+		  <img id="fsMapImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Full screen Meredith site map" />
+		</div>
+	  </div>
+	</div>
+
+  <!-- ========================================================================
+       8. COMPLETE APPLICATION SCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        /* --------------------------------------------------------------------
+           2. EXACT 44 OFFICIAL MEREDITH 2026 SCHEDULE ENTRIES VERBATIM
+              STORAGE_KEY = 'btv27_v1'
+           -------------------------------------------------------------------- */
+        var STORAGE_KEY = 'btv27_v1';
+
+        var DAY_INFO = {all:{title:'All Days (28 Dec – 1 Jan)',subtitle:'Barunah Plains, Hesse • All times AEDT'},
+mon:{title:'Monday, 28 Dec 2026',subtitle:'Dance Dome, Dr Dan’s and Downtown'},
+tue:{title:'Tuesday, 29 Dec 2026',subtitle:'The Valley Stage opens'},
+wed:{title:'Wednesday, 30 Dec 2026',subtitle:'Headliner: Ocean Alley'},
+thu:{title:'New Year’s Eve, 31 Dec',subtitle:'Headliners: Black Eyed Peas, John Summit'}};
+var STAGES={V:'The Valley Stage',D:'Dance Dome',R:'Dr Dan’s',U:'Red Bull Unforeseen',S:'Smirnoff Schmall Klub',C:'Valley Club',Q:'Cirque Du Slay'};
+var RAW={"mon|D": "1200-1300 Opening set;1500-1630 DJ PGZ;1630-1800 Bryson Hill;1800-1930 X & Ivy;1930-2230 KI/KI", "mon|R": "1500-1600 Kayla Bruno;1600-1700 DELULU;1800-1900 Arielle Free;1900-2100 Jayda G;2200-2300 bellxsxs", "mon|U": "1500-1700 Mordi;1700-1800 Rromarin;1800-1900 Rem Siman;1900-2000 The Journey;2000-2100 weirdtechnogirlfriend & PAUL LE BÁY;2100-2200 Cooper Smith;2200-2400 Sasha Fern", "mon|S": "1500-1600 GROOVEBABY", "mon|C": "1630-1800 Ruby Lou", "mon|Q": "1900-2000 MRCL", "tue|V": "1630-1715 Jalmar;1745-1830 Playlunch;1840-1900 Welcome to Country;1900-1945 Frost Children;2015-2115 Nia Archives;2130-2230 Armand Van Helden;2245-2345 Disco Lines;2400-2530 MCR-T B2B Partiboi69", "tue|D": "1200-1300 THC;1400-1530 Jackie Hollander;1530-1700 TWOFACED;1700-1830 Oppidan;1900-2100 Job Jobse;2100-2230 WOLTERS;2230-2400 Ewan McVicar;2400-2530 Odd Mob;2530-2700 SPFDJ", "tue|R": "1230-1330 Nite Theory;1330-1430 Su Yen 素燕;1430-1530 Afrodisiac;1530-1630 Jamback;1630-1830 Jordan Brando b2b Luuk van Dijk;1900-2000 MPH;2000-2130 Renaessance;2130-2300 Soul Mass Transit System;2300-2400 Will Hunting & Gus McKinna", "wed|V": "1500-1540 Robert Baxter;1600-1645 After;1715-1800 Rum Jungle;1830-1930 nimino;2000-2100 Ocean Alley;2130-2230 Boys Noize;2300-2400 Overmono", "wed|D": "1200-1300 Carla Martinez;1400-1500 Yikes;1500-1630 Benwal;1630-1800 Kyle Starkey;1800-1930 salute;1930-2100 Layton Giordani;2100-2230 Tommy Holohan;2230-2400 Hannah Laing;2400-2530 Anetha;2530-2700 Funk Tribu", "wed|R": "1230-1330 Luke Hovey;1330-1500 JUPiTA b2b bbsanii;1600-1730 Mia Koden;1730-1900 Saint Ludo;1900-2030 Hamdi;2030-2130 WVCHWY;2130-2230 VANNA;2230-2400 Jake Webb", "thu|V": "1500-1545 2charm;1615-1700 oskar med k;1730-1830 The Jungle Giants;1900-2000 Vince Staples;2030-2120 The Veronicas;2200-2300 Black Eyed Peas;2359-2530 John Summit", "thu|D": "1200-1300 Baby Oliv;1400-1500 Love, Jess;1500-1600 CRŸBABY;1600-1730 DART;1730-1900 Riordan;1900-2030 Rossi.;2030-2200 Club Angel;2200-2330 Helena Lauwaert;2330-2500 Faster Horses;2500-2630 southstar;2630-2800 Dean Turnley", "thu|R": "1230-1330 AKEYLAH;1330-1430 2LUBLY;1700-1830 WAXX OFF;1830-2000 Mella Dee;2000-2130 Kiara Friend;2130-2300 Eva Charley;2300-2500 Metwally"};
+var DEFAULT_SCHEDULE=[];
+Object.keys(RAW).forEach(function(k){var p=k.split('|'),base=Date.parse('2026-12-'+{mon:28,tue:29,wed:30,thu:31}[p[0]]+'T00:00:00+11:00');
+RAW[k].split(';').forEach(function(s,i){
+function ms(t){return base+(Math.floor(t/100)*60+t%100)*60000;}
+function iso(t){return new Date(ms(t)+39600000).toISOString().slice(0,19)+'+11:00';}
+function txt(t){var h=Math.floor(t/100)%24,m=t%100;return (h%12||12)+':'+(m<10?'0':'')+m+(h<12?' AM':' PM');}
+var a=+s.slice(0,4),b=+s.slice(5,9),n=s.slice(10),w=n==='Welcome to Country';
+DEFAULT_SCHEDULE.push({id:p[0]+'-'+p[1]+i,day:p[0],stage:p[1],startIso:iso(a),endIso:iso(b),timeText:w?txt(a):txt(a)+' – '+(n==='John Summit'?'Close':txt(b)),name:n,genre:STAGES[p[1]],tier:w?'break':'neutral',note:''});});});
+DEFAULT_SCHEDULE.sort(function(x,y){return Date.parse(x.startIso)-Date.parse(y.startIso);});
+var GV={"mon|D": "House / Warm-up~Easing into the afternoon, festival warm-up|UK Garage / Bass / Techno~Fast-paced, percussive, Melbourne underground club energy|House / UKG~Groovy, rolling basslines, late-afternoon sun-soaked dance|House / Club~Upbeat, playful, vocal-led party starters|Acid Trance / Techno~Euphoric, high-BPM rave nostalgia, hypnotic peak-time", "mon|R": "House / Tech House~Smooth, groovy, easy-going afternoon warm-up|House / Nu-Disco~Bright, bouncy, lighthearted daytime party|House / Dance~Energetic, uplifting vocal house, big festival smiles|Disco / House~Joyful, soulful, feel-good boogie with infectious energy|Club / Bass / Breaks~Late-night, punchy, eclectic and energetic", "mon|U": "House / Groove~Warm, rhythmic|Alt-Pop / Electronic~Dreamy, atmospheric|House / Minimal~Slick, rolling|Progressive / Melodic House~Deep, building|Techno / Club~High-energy, left-field|House / Tech~Driving, peak-time|Hard Groove / Techno~Fast, relentless closing set", "mon|S": "Disco / Funk / House~Cheeky, retro dancefloor", "mon|C": "House / Pop-Edits~Fun, sing-along crowd-pleaser", "mon|Q": "Queer Club / House~Fierce, theatrical, high-camp", "tue|V": "Indie Rock / Alt-Pop~Breezy, sun-drenched, laid-back afternoon sing-along|“Bogan Funk” / Pop-Funk~Tongue-in-cheek, brassy, nostalgic Aussie party|Ceremony~|Hyperpop / Electroclash~Chaotic, high-energy, punk-meets-rave adrenaline|Jungle / Drum & Bass~Soulful vocals over breakneck, nostalgic 90s breakbeats|Classic House / Disco House~Pure 90s/00s dancefloor anthems, hands-in-the-air nostalgia|Tech House / Dance-Pop~High-energy, viral festival drops, loud and euphoric|Ghetto Tech / Eurodance~Unhinged, fast, tongue-in-cheek, maximum late-night chaos", "tue|D": "Trance / Progressive House~Trippy, warm, bouncy daytime opener|Tech House / Minimal~Slinky, bass-heavy, cool LA club groove|Hard House / Techno~Punchy, driving, rapid-fire afternoon energy|UK Garage / 2-Step~Choppy, bass-wobbling, UK underground hype|Euro-House / Trance / Italo~Emotional, euphoric, sunset-to-night festival magic|House / UKG / Speed Garage~High-impact, modern Australian club heat|House / Rave~Big, rowdy Scottish club energy with massive piano/rave hooks|Tech House / Bass House~Heavy-hitting, mainstage-ready drops, huge crowd energy|Hard Techno / Acid~Dark, blistering, uncompromising industrial rave", "tue|R": "House / Deep Groove~Laid-back, rhythmic, shaking off the morning dust|Club / Bass / Breaks~Eclectic, forward-thinking, percussive heat|Afro House / Amapiano~Warm, percussive, hip-shaking afternoon rhythms|Minimal / Deep Tech~Crisp, rolling, hypnotic Dutch-style minimal groove|Tech House / Minimal House~Playful, tight, non-stop two-hour rolling groove|UK Garage / Bassline~Heavy low-end, dark and bouncy UK club vibes|Melodic House / Techno~Lush, cinematic, building night-time atmosphere|Speed Garage / UKG~Bass-heavy, gritty, high-energy UK rave nostalgia|House / Club~Loose, high-spirited, local late-night party energy", "wed|V": "Indie / Alt-Singer-Songwriter~Warm, melodic, easy-listening afternoon opener|Trip-Hop / Y2K Alt-Pop~Nostalgic, atmospheric, hazy late-90s/early-00s cool|Surf Rock / Indie-Reggae~Laid-back, coastal, beers-in-hand sing-along|UK Electronic / Melodic House~Emotional, glossy, sunset hands-up euphoria|Psychedelic Surf-Rock~Blissful, hazy, massive amphitheatre-wide sing-alongs|Electro / Techno~Gritty, distorted, high-voltage electronic assault|UK Electronic / Breakbeat / Garage~Deep, emotive, sub-bass heavy live electronic mastery", "wed|D": "House / Groove~Upbeat, sunny, easing into day three|Bass / UKG / Club~Cheeky, energetic, bass-forward afternoon wake-up|Trance / Eurodance~Fast, melodic, sunny Dutch rave euphoria|House / Rave / Breaks~Uplifting, 90s-inspired, high-energy piano & breakbeat builds|UK Garage / House~Joyful, ultra-energetic, soulful synths and rapid grooves|Peak-Time Techno~Big-room, driving, dark and thunderous basslines|Hard House / Rave / Techno~Relentless, cheeky, high-BPM Irish rave energy|Hard House / Trance~High-octane, vocal-driven, pure hands-in-the-air rave|Acid Techno / Trance~Hypnotic, futuristic, fast-paced French rave intensity|Trance / Euro-Groove~Melodic, driving, 2000s-tinted trance euphoria into the early hours", "wed|R": "House~Clean, rhythmic, mellow daytime starter|Club / Jersey / Baile / Bass~High-tempo, percussive, genre-hopping dancefloor energy|Dubstep / UK Bass / 140~Deep, meditative, heavyweight sound-system pressure|UK Bass / Grime / Club~Dark, energetic, London underground club heat|UK Dubstep / Garage / Grime~Explosive drops, massive basslines, rowdy crowd-pleaser|Electronic / Bass~Punchy, dynamic, high-impact night transition|House / Club~Sleek, high-energy, infectious late-night rhythm|Indie-Electronic / DJ Set~Eclectic, left-field, groovy alt-dance selector set", "thu|V": "Alt-Pop / Indie-Electronic~Bright, fresh, upbeat NYE afternoon opener|Melodic House / Chill-Dance~Smooth, breezy, feel-good sunset warm-up|Indie-Dance / Alt-Pop~Infectious, bouncy, high-energy festival sing-along|Hip-Hop / West Coast Rap~Sharp, deadpan, heavy-hitting beats and effortless cool|Pop-Rock / Electropop~Pure nostalgia, screaming every word, peak Aussie camp|Pop / Hip-Hop / Dance~Wall-to-wall stadium party anthems, maximum pre-midnight hype|Tech House / Melodic House~Fireworks, massive drops, full-throttle NYE midnight euphoria", "thu|D": "House / Disco~Sunny, playful, easy NYE starter|House / UKG~Upbeat, soulful, feel-good afternoon groove|Hard Groove / Club~Fast, punchy, energetic daytime rave|Trance / 90s Rave~Euphoric, rapid, classic rave-inspired energy|Tech House / UKG~Crisp, bass-driven, modern British club heat|Minimal / Deep Tech~Slinky, stripped-back, ultra-cool rolling basslines|Speed Garage / Hard House~Fast, nostalgic, high-energy Australian rave|Hard Techno / Trance~Relentless, driving, intense countdown build-up|Trance / Hard Groove~High-speed, joyful, rolling straight through midnight|Trance / Euro-Dance~Dreamy, nostalgic, melodic early-morning rave|Hard House / Techno~High-stamina, stomping closing marathon to bring in 2027", "thu|R": "R&B / Hip-Hop / Afro~Smooth, rhythmic, laid-back NYE afternoon|Club / Bass / Breaks~Energetic, eclectic, fast-paced afternoon bounce|House / Party Breaks~Fun, high-energy, cheeky crowd-pleaser|House / Techno / Warehouse Rave~Raw, massive-bassline UK warehouse anthems|House / Tech House~Groovy, driving, pre-midnight dancefloor build|House / Club~Uplifting, energetic, getting the stage primed for midnight|House / Party Club~High-energy, non-stop NYE countdown party"};
+Object.keys(GV).forEach(function(k){var p=k.split('|');GV[k].split('|').forEach(function(s,i){var x=DEFAULT_SCHEDULE.find(function(d){return d.id===p[0]+'-'+p[1]+i;});if(x){var g=s.split('~');x.genre=g[0];x.vibe=g[1];if(x.name==='Jake Webb')x.name='Jake Webb (Methyl Ethel)';}});});
+var activeStage='all';
+
+/* --------------------------------------------------------------------
+           DOOKSCREMP'S PICKS (share-code format) — applied only when the
+           person taps "Apply DookScremp's Picks" (or imports a code).
+           Replace this one JSON object to update the picks.
+           -------------------------------------------------------------------- */
+        var DOOKSCREMP_PICKS_JSON = {"app":"btv-2027","ticks":[],"custom":{}};
+        var DOOKSCREMP_PICKS = (DOOKSCREMP_PICKS_JSON && DOOKSCREMP_PICKS_JSON.custom) || {};
+
+        /* Built-in default: tags start BLANK (every act is Maybe / Wildcard; festival
+           traditions keep their tag) but each set starts with DookScremp's note. */
+        DEFAULT_SCHEDULE.forEach(function (item) {
+          var pk = DOOKSCREMP_PICKS[item.id];
+          if (item.tier !== 'break') item.tier = 'neutral';
+          if (pk && typeof pk.note === 'string') item.note = pk.note;
+          else if (item.tier !== 'break') item.note = '';
+        });
+
+        /* --------------------------------------------------------------------
+           3. OPTION 2 PRIORITY TIER LABELS & CUSTOM ARTWORK HELPERS
+           -------------------------------------------------------------------- */
+        var TIER_LABELS = {
+          veryhigh: 'Must See (1 max)',
+          high: 'Front & Centre',
+          modhigh: 'Worth a Wander',
+          neutral: 'Maybe / Wildcard',
+          low: 'Not My Vibe',
+          break: 'Festival Traditions'
+        };
+
+        function getBootBadgeSvg() { return '<svg viewBox="0 0 24 24" class="w-3 h-3" fill="currentColor" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 23l-2.6-9.4L2 11l7.4-2.6z"/></svg>'; }
+
+        function getBootWatermarkSvg() { return '<svg viewBox="0 0 24 24" class="boot-watermark" fill="currentColor" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 23l-2.6-9.4L2 11l7.4-2.6z"/></svg>'; }
+
+        /* --------------------------------------------------------------------
+           4. APPLICATION STATE & STORAGE (0 DEFAULT TICKS, 1-BOOT RULE)
+           -------------------------------------------------------------------- */
+        var state = {
+          tiers: {},
+          notes: {},
+          ticked: {}
+        };
+
+        var activeDay = 'all';
+        var activeView = 'schedule';
+        var customDayFilter = 'all';
+        var activeFilters = new Set(['all']);
+
+        var simActive = false;
+        var simDay = 'mon';
+        var simMinutes = 730;
+        var deferredInstallPrompt = null;
+        var pendingConfirmType = null;
+        var toastTimer = null;
+        var hasLiveTarget = false;
+
+        function buildDefaultTiers() {
+          var map = {};
+          DEFAULT_SCHEDULE.forEach(function (item) {
+            map[item.id] = item.tier;
+          });
+          return map;
+        }
+
+        function buildDefaultNotes() {
+          var map = {};
+          DEFAULT_SCHEDULE.forEach(function (item) {
+            map[item.id] = item.note;
+          });
+          return map;
+        }
+
+        function enforceSingleBootInState() {
+          var bootIds = [];
+          DEFAULT_SCHEDULE.forEach(function (item) {
+            if (state.tiers[item.id] === 'veryhigh') {
+              bootIds.push(item.id);
+            }
+          });
+          if (bootIds.length > 1) {
+            var keepId = bootIds.indexOf('sat-dtrain') !== -1 ? 'sat-dtrain' : bootIds[0];
+            bootIds.forEach(function (id) {
+              if (id !== keepId) {
+                state.tiers[id] = 'high';
+              }
+            });
+          }
+        }
+
+        // Shared storage format (identical to index.html):
+        //   { ticks: [id, ...], custom: { id: { tier?, note? } } }
+        // 'custom' only holds values that differ from the built-in defaults.
+        function sanitizeCustom(src) {
+          var clean = {};
+          if (!src || typeof src !== 'object') return clean;
+          DEFAULT_SCHEDULE.forEach(function (item) {
+            var ov = src[item.id];
+            if (!ov || typeof ov !== 'object') return;
+            var entry = {};
+            if (typeof ov.tier === 'string' && TIER_LABELS[ov.tier]) entry.tier = ov.tier;
+            if (typeof ov.note === 'string') entry.note = ov.note;
+            if (entry.tier !== undefined || entry.note !== undefined) clean[item.id] = entry;
+          });
+          return clean;
+        }
+
+        // Picks base = blank defaults overlaid with DookScremp's picks.
+        function buildPicksBaseMaps() {
+          var tiers = buildDefaultTiers();
+          var notes = buildDefaultNotes();
+          var pk = sanitizeCustom(DOOKSCREMP_PICKS);
+          Object.keys(pk).forEach(function (id) {
+            if (pk[id].tier !== undefined) tiers[id] = pk[id].tier;
+            if (pk[id].note !== undefined) notes[id] = pk[id].note;
+          });
+          return { tiers: tiers, notes: notes };
+        }
+
+        function applySharedData(ticks, custom, base) {
+          var validIds = {};
+          DEFAULT_SCHEDULE.forEach(function (item) { validIds[item.id] = true; });
+
+          if (Array.isArray(ticks)) {
+            state.ticked = {};
+            ticks.forEach(function (id) {
+              if (validIds[id]) state.ticked[id] = true;
+            });
+          }
+          if (custom !== undefined) {
+            var clean = sanitizeCustom(custom);
+            if (base === 'blank') {
+              state.tiers = buildDefaultTiers();
+              state.notes = buildDefaultNotes();
+            } else {
+              // Codes/saves made by index.html only list changes from DookScremp's picks
+              var pb = buildPicksBaseMaps();
+              state.tiers = pb.tiers;
+              state.notes = pb.notes;
+            }
+            Object.keys(clean).forEach(function (id) {
+              if (clean[id].tier !== undefined) state.tiers[id] = clean[id].tier;
+              if (clean[id].note !== undefined) state.notes[id] = clean[id].note;
+            });
+          }
+          enforceSingleBootInState();
+        }
+
+        // Converts older MMF-only formats (tiers/notes/ticked maps, or overrides) into ticks + custom
+        function legacyToShared(parsed) {
+          var ticks = [];
+          var custom = {};
+          function touch(id) { if (!custom[id]) custom[id] = {}; return custom[id]; }
+          var ov = (parsed.overrides && typeof parsed.overrides === 'object') ? parsed.overrides : null;
+          if (ov) {
+            Object.keys(ov).forEach(function (id) {
+              var e = ov[id];
+              if (!e || typeof e !== 'object') return;
+              if (typeof e.tier === 'string') touch(id).tier = e.tier;
+              if (typeof e.note === 'string') touch(id).note = e.note;
+              if (e.checked === true || e.ticked === true) ticks.push(id);
+            });
+          }
+          if (parsed.tiers && typeof parsed.tiers === 'object') {
+            Object.keys(parsed.tiers).forEach(function (id) { touch(id).tier = parsed.tiers[id]; });
+          }
+          if (parsed.notes && typeof parsed.notes === 'object') {
+            Object.keys(parsed.notes).forEach(function (id) { touch(id).note = parsed.notes[id]; });
+          }
+          if (parsed.ticked && typeof parsed.ticked === 'object') {
+            Object.keys(parsed.ticked).forEach(function (id) { if (parsed.ticked[id] === true) ticks.push(id); });
+          }
+          return { ticks: ticks, custom: custom };
+        }
+
+        function buildSharedData() {
+          var custom = {};
+          DEFAULT_SCHEDULE.forEach(function (item) {
+            var tier = state.tiers[item.id] || item.tier;
+            var note = Object.prototype.hasOwnProperty.call(state.notes, item.id) ? state.notes[item.id] : item.note;
+            // Always explicit so index.html and this app agree whatever their defaults are
+            custom[item.id] = { tier: tier, note: note };
+          });
+          var ticks = DEFAULT_SCHEDULE.filter(function (item) {
+            return !!state.ticked[item.id];
+          }).map(function (item) { return item.id; });
+          return { ticks: ticks, custom: custom };
+        }
+
+        function loadState() {
+          state.tiers = buildDefaultTiers();
+          state.notes = buildDefaultNotes();
+          state.ticked = {}; // Strictly 0 pre-ticked boxes by default
+
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') {
+                if (Array.isArray(parsed.ticks) || (parsed.custom && typeof parsed.custom === 'object')) {
+                  applySharedData(parsed.ticks, parsed.custom || {}, 'picks');
+                } else if (parsed.tiers || parsed.notes || parsed.ticked) {
+                  // Migrate data previously saved by the old MMF-only format
+                  var migrated = legacyToShared(parsed);
+                  applySharedData(migrated.ticks, migrated.custom, 'picks');
+                }
+              }
+            }
+          } catch (err) {}
+
+          enforceSingleBootInState();
+        }
+
+        function saveState() {
+          try {
+            var shared = buildSharedData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              ticks: shared.ticks,
+              custom: shared.custom
+            }));
+          } catch (err) {}
+        }
+
+        function showToast(msg) {
+          var banner = document.getElementById('toastBanner');
+          if (!banner) return;
+          banner.textContent = msg;
+          banner.classList.remove('hidden');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            banner.classList.add('hidden');
+          }, 3000);
+        }
+
+        /* --------------------------------------------------------------------
+           5. PWA MANIFEST, ICON & DEVICE-AWARE INSTALL MODAL
+           -------------------------------------------------------------------- */
+        function drawEchidnaIcon(ctx, size, maskable) {
+          ctx.save(); ctx.scale(size / 64, size / 64);
+          ctx.fillStyle = '#1D1548'; ctx.fillRect(0, 0, 64, 64);
+          if (maskable) { ctx.translate(6.4, 6.4); ctx.scale(0.8, 0.8); }
+          function tri(c, d) { ctx.fillStyle = c; ctx.fill(new Path2D(d)); }
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+          ctx.stroke(new Path2D('M32 6v12M23 9l6 10M41 9l-6 10'));
+          tri('#FF3D8A', 'M5 30L34 24 22 50z'); tri('#FFB000', 'M59 30L30 26 44 52z'); tri('#19C6B1', 'M14 57L32 33 51 57z');
+          ctx.restore();
+        }
+
+        function buildIconPng(size, maskable) {
+          try {
+            var canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            drawEchidnaIcon(canvas.getContext('2d'), size, maskable);
+            return canvas.toDataURL('image/png');
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function setupPwaAssets() {
+          try {
+            var iconSvg =
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+              '<rect width="120" height="120" rx="26" fill="#1D1548"/>' +
+              '<polygon points="24,72 12,44 38,58" fill="#C81E66"/>' +
+              '<polygon points="32,64 26,30 48,52" fill="#FFB000"/>' +
+              '<polygon points="44,58 46,22 62,48" fill="#4D7C4B"/>' +
+              '<polygon points="58,54 68,22 76,48" fill="#2B7A78"/>' +
+              '<polygon points="72,56 88,30 86,54" fill="#3B82A6"/>' +
+              '<polygon points="82,62 102,44 92,66" fill="#C83E37"/>' +
+              '<path d="M22,78 C22,56 46,46 72,52 C88,56 96,66 108,71 C112,73 111,78 106,79 L92,81 C88,87 78,90 64,90 L34,90 C25,90 22,84 22,78 Z" fill="#F0EEFC"/>' +
+              '<circle cx="108" cy="74.5" r="3" fill="#FFB000"/>' +
+              '<circle cx="88" cy="67" r="3.4" fill="#1D1548"/>' +
+              '</svg>';
+
+            var svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+            var png192 = buildIconPng(192, false);
+            var png512 = buildIconPng(512, false);
+            var png512m = buildIconPng(512, true);
+            var png180 = buildIconPng(180, true);
+
+            var favEl = document.getElementById('dynamicFavicon');
+            var appleEl = document.getElementById('dynamicAppleIcon');
+            if (favEl) favEl.href = svgUrl;
+            if (appleEl) appleEl.href = png180 || svgUrl;
+
+            // Real web manifests only work over http(s); skip on file://
+            if (!/^https?:$/.test(window.location.protocol)) return;
+
+            var pageUrl = window.location.href.split('#')[0].split('?')[0];
+            var scopeUrl = pageUrl.replace(/[^\/]*$/, '');
+            var icons = [];
+            if (png192) icons.push({ src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' });
+            if (png512) icons.push({ src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' });
+            if (png512m) icons.push({ src: png512m, sizes: '512x512', type: 'image/png', purpose: 'maskable' });
+            if (!icons.length) icons.push({ src: svgUrl, sizes: 'any', type: 'image/svg+xml' });
+
+            var manifestObj = {
+              id: pageUrl,
+              name: 'BTV 26/27 • Sup\' Pocket Timetable',
+              short_name: 'BTV 26/27',
+              description: 'Offline pocket timetable for Beyond The Valley 2026/27',
+              start_url: pageUrl,
+              scope: scopeUrl,
+              display: 'standalone',
+              orientation: 'portrait-primary',
+              background_color: '#F0EEFC',
+              theme_color: '#1D1548',
+              icons: icons
+            };
+            var manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            var manifestEl = document.getElementById('dynamicManifest');
+            if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+          } catch (err) {}
+        }
+
+        function registerServiceWorker() {
+          if (!('serviceWorker' in navigator) || window.location.protocol !== 'https:') return;
+          // Preferred: sw.js hosted next to this page (full offline cache incl. CDN assets)
+          navigator.serviceWorker.register('sw.js').catch(function () {
+            // Fallback for single-file use (most browsers refuse blob: workers, which is harmless)
+            try {
+              var swCode =
+                "var C='dookscremp-mmf26-v21';" +
+                "self.addEventListener('install',function(e){self.skipWaiting();});" +
+                "self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});" +
+                "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;" +
+                "e.respondWith(caches.open(C).then(function(c){return c.match(e.request).then(function(r){" +
+                "var n=fetch(e.request).then(function(x){if(x&&(x.ok||x.type==='opaque'))c.put(e.request,x.clone());return x;}).catch(function(){return r;});" +
+                "return r||n;});}));});";
+              var blob = new Blob([swCode], { type: 'application/javascript' });
+              navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function () {});
+            } catch (err) {}
+          });
+        }
+
+        /* ---------------- Environment / browser detection ---------------- */
+        function detectClient() {
+          var ua = navigator.userAgent || '';
+          var platform = navigator.platform || '';
+          var touch = navigator.maxTouchPoints || 0;
+          var uaData = navigator.userAgentData || null;
+
+          var os = 'other';
+          if (/iPhone|iPod/i.test(ua) || /iPad/i.test(ua) || (platform === 'MacIntel' && touch > 1)) os = 'ios';
+          else if (/Android/i.test(ua)) os = 'android';
+          else if (/Windows/i.test(ua) || (uaData && uaData.platform === 'Windows')) os = 'windows';
+          else if (/Mac OS X|Macintosh/i.test(ua)) os = 'mac';
+          else if (/CrOS/i.test(ua)) os = 'chromeos';
+          else if (/Linux|X11/i.test(ua)) os = 'linux';
+
+          var inApp = false;
+          var inAppName = '';
+          var inAppRules = [
+            [/FBAN|FBAV|FB_IAB|FBIOS/i, 'Facebook'],
+            [/Messenger|MessengerLite/i, 'Messenger'],
+            [/Instagram/i, 'Instagram'],
+            [/TikTok|musical_ly|BytedanceWebview/i, 'TikTok'],
+            [/Snapchat/i, 'Snapchat'],
+            [/LinkedInApp/i, 'LinkedIn'],
+            [/Twitter/i, 'X / Twitter'],
+            [/Line\//i, 'LINE'],
+            [/MicroMessenger/i, 'WeChat'],
+            [/\bGSA\//i, 'Google app'],
+            [/Pinterest/i, 'Pinterest'],
+            [/; wv\)/i, 'an in-app browser']
+          ];
+          for (var i = 0; i < inAppRules.length; i++) {
+            if (inAppRules[i][0].test(ua)) { inApp = true; inAppName = inAppRules[i][1]; break; }
+          }
+
+          var browser = 'Browser';
+          var engine = 'other';
+          if (/EdgiOS|EdgA|Edg\//i.test(ua)) { browser = 'Edge'; engine = 'chromium'; }
+          else if (/OPR\/|OPiOS|Opera/i.test(ua)) { browser = 'Opera'; engine = 'chromium'; }
+          else if (/SamsungBrowser/i.test(ua)) { browser = 'Samsung Internet'; engine = 'chromium'; }
+          else if (/FxiOS|Firefox/i.test(ua)) { browser = 'Firefox'; engine = 'gecko'; }
+          else if (/DuckDuckGo/i.test(ua)) { browser = 'DuckDuckGo'; engine = 'other'; }
+          else if (/CriOS|Chrome|Chromium/i.test(ua)) { browser = 'Chrome'; engine = 'chromium'; }
+          else if (/Safari/i.test(ua) && /Version\//i.test(ua)) { browser = 'Safari'; engine = 'webkit'; }
+          else if (/Safari/i.test(ua)) { browser = 'Safari'; engine = 'webkit'; }
+          if (browser === 'Chrome' && navigator.brave && typeof navigator.brave.isBrave === 'function') browser = 'Brave';
+          if (os === 'ios' && browser !== 'Safari') engine = 'webkit';
+
+          var osLabels = { ios: /iPad/i.test(ua) || (platform === 'MacIntel' && touch > 1) ? 'iPad' : 'iPhone', android: 'Android', windows: 'Windows', mac: 'Mac', chromeos: 'ChromeOS', linux: 'Linux', other: 'your device' };
+
+          var key;
+          if (inApp) key = 'inapp';
+          else if (os === 'ios') key = browser === 'Safari' ? 'ios-safari' : 'ios-other';
+          else if (os === 'android') key = (browser === 'Chrome' || browser === 'Edge' || browser === 'Brave' || browser === 'Opera') ? 'android-chrome' : 'samsung-other';
+          else if (engine === 'chromium') key = 'desktop';
+          else key = 'desktop-other';
+
+          return {
+            os: os, browser: browser, engine: engine, inApp: inApp, inAppName: inAppName,
+            key: key,
+            label: inApp ? ('In-app browser (' + inAppName + ') on ' + osLabels[os]) : (browser + ' on ' + osLabels[os])
+          };
+        }
+
+        function detectEnvironment() {
+          return detectClient().key;
+        }
+
+        function isStandaloneMode() {
+          try {
+            return (
+              window.matchMedia('(display-mode: standalone)').matches ||
+              window.matchMedia('(display-mode: fullscreen)').matches ||
+              window.matchMedia('(display-mode: minimal-ui)').matches ||
+              window.navigator.standalone === true
+            );
+          } catch (err) {
+            return window.navigator.standalone === true;
+          }
+        }
+
+        var INSTALL_DISMISS_KEY = 'dookscremp_mmf26_install_banner';
+
+        function isInstallBannerDismissed() {
+          try {
+            var ts = Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0);
+            return ts && (Date.now() - ts) < 7 * 24 * 3600 * 1000;
+          } catch (err) { return false; }
+        }
+
+        function dismissInstallBanner() {
+          try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (err) {}
+          updateInstallButtonVisibility();
+        }
+
+        function updateInstallButtonVisibility() {
+          var btn = document.getElementById('openInstallBtn');
+          var label = document.getElementById('installBtnLabel');
+          var banner = document.getElementById('installBanner');
+          var standalone = isStandaloneMode();
+          var client = detectClient();
+
+          if (btn) btn.classList.toggle('hidden', standalone);
+          if (label) label.textContent = deferredInstallPrompt ? 'Install' : 'Install App';
+
+          if (banner) {
+            var show = !standalone && !isInstallBannerDismissed() && (deferredInstallPrompt || client.os === 'ios' || client.os === 'android' || client.inApp);
+            banner.classList.toggle('hidden', !show);
+            document.body.classList.toggle('has-install-banner', !!show);
+            var t = document.getElementById('installBannerTitle');
+            var s = document.getElementById('installBannerSub');
+            if (t && s) {
+              if (deferredInstallPrompt) {
+                t.textContent = 'Install BTV 26/27';
+                s.textContent = 'One tap — runs full-screen and works with zero reception.';
+              } else if (client.inApp) {
+                t.textContent = 'Open in your real browser';
+                s.textContent = 'In-app browsers can\'t install apps. Tap Install for the quick fix.';
+              } else if (client.os === 'ios') {
+                t.textContent = 'Add to your Home Screen';
+                s.textContent = 'Tap Install to see the two-tap Share-menu steps.';
+              } else {
+                t.textContent = 'Install for offline Sup\' use';
+                s.textContent = 'Tap Install for steps for ' + client.browser + '.';
+              }
+            }
+          }
+        }
+
+        function promptNativeInstall() {
+          if (!deferredInstallPrompt) return false;
+          var evt = deferredInstallPrompt;
+          deferredInstallPrompt = null; // a prompt event can only be used once
+          try {
+            evt.prompt();
+            if (evt.userChoice && evt.userChoice.then) {
+              evt.userChoice.then(function (choice) {
+                if (choice && choice.outcome === 'accepted') {
+                  showToast('Installing BTV 26/27…');
+                } else {
+                  showToast('Install cancelled — tap Install any time to try again.');
+                }
+                updateInstallButtonVisibility();
+              }).catch(function () { updateInstallButtonVisibility(); });
+            }
+          } catch (err) {
+            updateInstallButtonVisibility();
+            return false;
+          }
+          updateInstallButtonVisibility();
+          return true;
+        }
+
+        function openInChromeIntent() {
+          var url = window.location.href;
+          var client = detectClient();
+          if (client.os === 'android') {
+            var noScheme = url.replace(/^https?:\/\//, '');
+            var scheme = url.indexOf('https://') === 0 ? 'https' : 'http';
+            window.location.href = 'intent://' + noScheme + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end';
+          } else {
+            copyAppUrlToClipboard();
+          }
+        }
+
+        function copyTextFallback(text) {
+          var temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, text.length);
+          var ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch (err) {}
+          document.body.removeChild(temp);
+          return ok;
+        }
+
+        /* --------------------------------------------------------------------
+           ANTS: tap the echidna to toggle ~5 little ants wandering the screen
+           -------------------------------------------------------------------- */
+        var ANT_COUNT = 5;
+        var ANT_MAX = 25;
+        var antHintTimer = 0;
+        var ANT_KEY = 'dookscremp_ants_on';
+        var antsOn = false, antList = [], antRaf = 0, antLast = 0;
+
+        function antSvg() {
+          // Top-down ant facing right (+x). Legs pivot at the body; tripod gait via .a/.b phases.
+          var legs = [
+            // [x, y, angle(deg), phase]  left side = y<0, right side = y>0
+            [ 3, -1.6, -55, 'a'], [ 0, -1.8, -90, 'b'], [-3, -1.6, -125, 'a'],
+            [ 3,  1.6,  55, 'b'], [ 0,  1.8,  90, 'a'], [-3,  1.6,  125, 'b']
+          ];
+          var g = legs.map(function (l) {
+            return '<g transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ')">' +
+              '<g class="leg ' + l[3] + '"><path d="M0 0 L5.5 0 L8 2.2" fill="none" stroke="#2A1B14" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g>';
+          }).join('');
+          var feel = '<g transform="translate(8.4 -1) rotate(-30)"><g class="feel"><path d="M0 0 L4 0 L5.5 -1.8" fill="none" stroke="#2A1B14" stroke-width=".8" stroke-linecap="round"/></g></g>' +
+                     '<g transform="translate(8.4 1) rotate(30)"><g class="feel"><path d="M0 0 L4 0 L5.5 1.8" fill="none" stroke="#2A1B14" stroke-width=".8" stroke-linecap="round"/></g></g>';
+          return '<svg width="26" height="16" viewBox="-12 -8 26 16" xmlns="http://www.w3.org/2000/svg">' +
+            g + feel +
+            '<ellipse cx="-6.5" cy="0" rx="5.2" ry="3.4" fill="#2A1B14"/>' +
+            '<ellipse cx="-0.4" cy="0" rx="2.6" ry="2" fill="#3A281D"/>' +
+            '<ellipse cx="5.4" cy="0" rx="2.7" ry="2.3" fill="#2A1B14"/>' +
+          '</svg>';
+        }
+
+        function antPlace(a, fromEdge) {
+          var w = window.innerWidth, h = window.innerHeight, m = 40;
+          var side = Math.floor(Math.random() * 4), t = Math.random();
+          if (side === 0) { a.x = -m; a.y = t * h; a.dir = 0; }
+          else if (side === 1) { a.x = w + m; a.y = t * h; a.dir = Math.PI; }
+          else if (side === 2) { a.x = t * w; a.y = -m; a.dir = Math.PI / 2; }
+          else { a.x = t * w; a.y = h + m; a.dir = -Math.PI / 2; }
+          // aim loosely at a random point on screen
+          a.tx = Math.random() * w; a.ty = Math.random() * h;
+          a.dir = Math.atan2(a.ty - a.y, a.x === a.tx ? 1 : a.tx - a.x);
+          a.speed = 28 + Math.random() * 22;
+          a.scale = 0.8 + Math.random() * 0.4;
+          a.wob = Math.random() * 6.28;
+          a.pause = 0;
+          a.wait = fromEdge ? Math.random() * 6000 : 0;
+          a.gone = false;
+        }
+
+        function antStep(ts) {
+          if (!antsOn) return;
+          var dt = Math.min(0.05, (ts - antLast) / 1000 || 0.016);
+          antLast = ts;
+          var w = window.innerWidth, h = window.innerHeight;
+          antList.forEach(function (a) {
+            if (a.wait > 0) { a.wait -= dt * 1000; a.el.style.visibility = 'hidden'; return; }
+            a.el.style.visibility = 'visible';
+            if (a.pause > 0) {
+              a.pause -= dt;
+              a.el.classList.add('idle');
+            } else {
+              a.el.classList.remove('idle');
+              if (Math.random() < dt * 0.12) a.pause = 0.4 + Math.random() * 1.1;   // occasional stop
+              a.wob += dt * (1.5 + Math.random());
+              // pick a new wander target now and then; ants then drift on past the edge
+              if (Math.random() < dt * 0.25) {
+                var ang = a.dir + (Math.random() - 0.5) * 1.8;
+                a.tx = a.x + Math.cos(ang) * 260; a.ty = a.y + Math.sin(ang) * 260;
+              }
+              var want = Math.atan2(a.ty - a.y, a.tx - a.x) + Math.sin(a.wob) * 0.35;
+              var diff = Math.atan2(Math.sin(want - a.dir), Math.cos(want - a.dir));
+              a.dir += diff * Math.min(1, dt * 2.2);
+              a.x += Math.cos(a.dir) * a.speed * dt;
+              a.y += Math.sin(a.dir) * a.speed * dt;
+            }
+            a.el.style.transform = 'translate(' + a.x.toFixed(1) + 'px,' + a.y.toFixed(1) + 'px) rotate(' + a.dir.toFixed(3) + 'rad) scale(' + a.scale.toFixed(2) + ') translate(-13px,-8px)';
+            // left the screen for good? send a fresh ant in from an edge after a short delay
+            var far = 70;
+            if (a.x < -far || a.x > w + far || a.y < -far || a.y > h + far) antPlace(a, true);
+          });
+          antRaf = requestAnimationFrame(antStep);
+        }
+
+        function createAnt(delayMs) {
+          var layer = document.getElementById('antLayer');
+          if (!layer || antList.length >= ANT_MAX) return;
+          var el = document.createElement('div');
+          el.className = 'ant';
+          el.innerHTML = antSvg();
+          layer.appendChild(el);
+          var a = { el: el };
+          el._ant = a;
+          antPlace(a, true);
+          a.wait = delayMs;
+          antList.push(a);
+        }
+
+        function squishAnt(el) {
+          var a = el && el._ant;
+          if (!a || el.classList.contains('squished')) return;
+          var idx = antList.indexOf(a);
+          if (idx > -1) antList.splice(idx, 1);       // frozen where it was squished
+          el.classList.add('squished');
+          try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+          setTimeout(function () { el.classList.add('fade'); }, 900);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1700);
+          // two more turn up in its place (never more than ANT_MAX walking)
+          for (var k = 0; k < 2; k++) createAnt(500 + k * 700 + Math.random() * 1200);
+        }
+
+        function antHint(text) {
+          var hint = document.getElementById('antHint');
+          if (!hint) {
+            hint = document.createElement('div');
+            hint.id = 'antHint';
+            document.body.appendChild(hint);
+          }
+          var eb = document.getElementById('echidnaBtn');
+          if (eb) {
+            var r = eb.getBoundingClientRect();
+            hint.style.left = Math.max(6, r.left) + 'px';
+            hint.style.top = (r.bottom + 6) + 'px';
+          }
+          hint.textContent = text;
+          hint.classList.add('show');
+          clearTimeout(antHintTimer);
+          antHintTimer = setTimeout(function () { hint.classList.remove('show'); }, 1300);
+        }
+
+        (function () {
+          var layer = document.getElementById('antLayer');
+          if (layer) layer.addEventListener('pointerdown', function (e) {
+            var t = e.target && e.target.closest ? e.target.closest('.ant') : null;
+            if (t) { e.preventDefault(); squishAnt(t); }
+          });
+        })();
+
+        function startAnts() {
+          var layer = document.getElementById('antLayer');
+          if (!layer || antsOn) return;
+          layer.innerHTML = ''; antList = [];
+          for (var i = 0; i < ANT_COUNT; i++) createAnt(i * 900 + Math.random() * 1500);   // stagger so they trickle in
+          layer.classList.remove('hidden');
+          antsOn = true; antLast = performance.now();
+          antRaf = requestAnimationFrame(antStep);
+          var eb = document.getElementById('echidnaBtn'); if (eb) eb.setAttribute('aria-pressed', 'true');
+        }
+
+        function stopAnts() {
+          antsOn = false;
+          if (antRaf) cancelAnimationFrame(antRaf);
+          var layer = document.getElementById('antLayer');
+          if (layer) { layer.classList.add('hidden'); layer.innerHTML = ''; }
+          antList = [];
+          var eb = document.getElementById('echidnaBtn'); if (eb) eb.setAttribute('aria-pressed', 'false');
+        }
+
+        function toggleAnts() {
+          if (antsOn) { stopAnts(); antHint('Ants off'); }
+          else { startAnts(); antHint('Ants on'); }
+          try { localStorage.setItem(ANT_KEY, antsOn ? '1' : '0'); } catch (err) {}
+        }
+
+        try { if (localStorage.getItem(ANT_KEY) === '1') startAnts(); } catch (err) {}
+
+        /* --------------------------------------------------------------------
+           LASER SHOW: tap the Meredith Sky Show card for 5 seconds of lasers
+           -------------------------------------------------------------------- */
+        var LASER_MS = 5000;
+        var laserRunning = false;
+
+        function runLaserShow() {
+          if (laserRunning) return;
+          laserRunning = true;
+          var cv = document.createElement('canvas');
+          cv.id = 'laserCanvas';
+          cv.setAttribute('aria-hidden', 'true');
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          var W = window.innerWidth, H = window.innerHeight;
+          cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+          document.body.appendChild(cv);
+          var ctx = cv.getContext('2d');
+          ctx.scale(dpr, dpr);
+          var calm = false;
+          try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) {}
+          var spd = calm ? 0.35 : 1;
+          var palette = ['0,255,120', '255,40,200', '0,210,255', '255,70,60', '170,90,255'];
+          var L = Math.sqrt(W * W + H * H) * 1.25;
+          var beams = [], i;
+          for (i = 0; i < 8; i++) {                       // fan from the bottom edge
+            beams.push({ x: W * (i + 0.5) / 8, y: H + 4, base: -Math.PI / 2, spread: 0.9 + (i % 3) * 0.15,
+              sp: (0.9 + (i % 4) * 0.28) * (i % 2 ? 1 : -1), ph: i * 0.8, col: palette[i % palette.length] });
+          }
+          for (i = 0; i < 4; i++) {                       // criss-cross from the top corners
+            var left = i < 2;
+            beams.push({ x: left ? -4 : W + 4, y: -4, base: left ? Math.PI / 4 : (3 * Math.PI) / 4, spread: 0.7,
+              sp: (1.1 + i * 0.3) * (left ? 1 : -1), ph: i * 1.7, col: palette[(i + 2) % palette.length] });
+          }
+          var t0 = performance.now();
+
+          function frame(now) {
+            var el = now - t0;
+            if (el >= LASER_MS) {
+              if (cv.parentNode) cv.parentNode.removeChild(cv);
+              laserRunning = false;
+              return;
+            }
+            var env = Math.min(1, el / 400, (LASER_MS - el) / 800);   // soft fade in / out
+            var t = el / 1000;
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(8,4,20,' + (0.5 * env).toFixed(3) + ')';   // night-sky tint so beams pop
+            ctx.fillRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.lineCap = 'round';
+            beams.forEach(function (b) {
+              var a = b.base + Math.sin(t * b.sp * spd + b.ph) * b.spread;
+              var x2 = b.x + Math.cos(a) * L, y2 = b.y + Math.sin(a) * L;
+              ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(x2, y2);
+              ctx.strokeStyle = 'rgba(' + b.col + ',' + (0.07 * env).toFixed(3) + ')'; ctx.lineWidth = 18; ctx.stroke();
+              ctx.strokeStyle = 'rgba(' + b.col + ',' + (0.2 * env).toFixed(3) + ')'; ctx.lineWidth = 7; ctx.stroke();
+              ctx.strokeStyle = 'rgba(255,255,255,' + (0.85 * env).toFixed(3) + ')'; ctx.lineWidth = 1.6; ctx.stroke();
+              // lens flare at the emitter
+              var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 70);
+              g.addColorStop(0, 'rgba(255,255,255,' + (0.8 * env).toFixed(3) + ')');
+              g.addColorStop(0.25, 'rgba(' + b.col + ',' + (0.4 * env).toFixed(3) + ')');
+              g.addColorStop(1, 'rgba(' + b.col + ',0)');
+              ctx.fillStyle = g; ctx.fillRect(b.x - 70, b.y - 70, 140, 140);
+            });
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        }
+
+        document.addEventListener('click', function (e) {
+          var sb = e.target.closest('[data-stage]');
+          if (sb) { activeStage = sb.getAttribute('data-stage'); renderSchedule(); return; }
+          var card = e.target && e.target.closest ? e.target.closest('article[data-item-id="sat-skyshow"]') : null;
+          if (card && !e.target.closest('button, a')) runLaserShow();
+        });
+
+        var SHARE_APP_URL = 'https://dookscremp.github.io/mmf26/';
+
+        function copyShareLink() {
+          function done(copied) {
+            var b = document.getElementById('copyShareLinkBtn');
+            if (b) {
+              b.textContent = copied ? '✓ Link Copied!' : 'Copy Link';
+              setTimeout(function () { b.textContent = 'Copy Link'; }, 2200);
+            }
+            showToast(copied ? 'App link copied!' : 'Could not copy — long-press the link text to copy it.');
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_APP_URL).then(function () { done(true); }).catch(function () { done(copyTextFallback(SHARE_APP_URL)); });
+          } else {
+            done(copyTextFallback(SHARE_APP_URL));
+          }
+        }
+
+        function copyAppUrlToClipboard() {
+          var url = window.location.href;
+          function done(copied) {
+            var copyBtn = document.getElementById('copyAppUrlBtn');
+            if (copyBtn) {
+              copyBtn.textContent = copied ? '✓ Link Copied! Paste in Safari / Chrome' : 'Link Ready — Copy from Address Bar';
+            }
+            showToast(copied ? 'App link copied! Open Chrome or Safari and paste it.' : 'Copy the URL from your browser menu to open in Safari/Chrome.');
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () { done(true); }).catch(function () { done(copyTextFallback(url)); });
+          } else {
+            done(copyTextFallback(url));
+          }
+        }
+
+        function installCard(title, steps, tone) {
+          var cls = tone === 'warn' ? 'bg-[#FDF2F2] border-2 border-[#B91C1C]' : 'bg-[#F0EEFC] border border-[#CFC8F0]';
+          var tcls = tone === 'warn' ? 'text-[#B91C1C]' : 'text-[#1D1548]';
+          return '<div class="p-3.5 rounded-2xl ' + cls + '">' +
+            '<p class="font-black ' + tcls + ' text-xs sm:text-sm">' + title + '</p>' +
+            '<ol class="list-decimal list-inside space-y-1.5 text-xs text-[#2E2860] mt-2">' +
+            steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
+            '</ol></div>';
+        }
+
+        function renderInstallModal(overrideEnv) {
+          var bodyEl = document.getElementById('installInstructionsBody');
+          var nativeWrap = document.getElementById('nativePromptWrap');
+          var detectedEl = document.getElementById('installDetected');
+          if (!bodyEl) return;
+
+          var client = detectClient();
+          var canNative = !!deferredInstallPrompt && !isStandaloneMode();
+
+          if (nativeWrap) nativeWrap.classList.toggle('hidden', !canNative);
+
+          var selectedEnv = overrideEnv || client.key;
+
+          if (detectedEl) {
+            var msg = 'Detected: ' + client.label;
+            if (canNative) msg += ' — direct install available';
+            else if (client.key === 'ios-safari') msg += ' — use the Share menu';
+            else if (client.inApp) msg += ' — open in your browser first';
+            detectedEl.textContent = msg;
+          }
+
+          var envKeys = ['inapp', 'android-chrome', 'ios-safari', 'ios-other', 'samsung-other', 'desktop', 'desktop-other'];
+          envKeys.forEach(function (key) {
+            var tab = document.getElementById('envTab-' + key);
+            if (!tab) return;
+            var isSel = key === selectedEnv;
+            tab.className = isSel
+              ? 'px-2.5 py-2 rounded-xl text-[11px] font-black border border-[#1D1548] bg-[#1D1548] text-[#FFFFFF] shadow-sm'
+              : 'px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[#CFC8F0] bg-[#F0EEFC] text-[#1D1548] hover:bg-[#E3DFF8]';
+            tab.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          });
+
+          var html = '';
+          if (selectedEnv === 'inapp') {
+            var isAndroid = client.os === 'android';
+            html =
+              '<div class="p-3.5 rounded-2xl bg-[#FDF2F2] border-2 border-[#B91C1C]">' +
+              '<p class="font-black text-[#B91C1C] text-xs sm:text-sm">In-app browser' + (client.inApp ? ' (' + escapeHtml(client.inAppName) + ')' : '') + ' can\'t install apps</p>' +
+              '<p class="text-xs text-[#2E2860] mt-1">These browsers block Home Screen installation and can wipe saved data when closed.</p>' +
+              '<ol class="list-decimal list-inside space-y-1.5 text-xs text-[#1D1548] mt-2 font-medium">' +
+              '<li>Tap the <strong>•••</strong> (or Share) icon in the corner of this screen.</li>' +
+              '<li>Choose <strong>Open in Chrome</strong> / <strong>Open in Safari</strong> / <strong>Open in browser</strong>.</li>' +
+              '<li>Once it opens in your real browser, tap <strong>Install</strong> again.</li>' +
+              '</ol>' +
+              (isAndroid ? '<button type="button" data-action="open-in-chrome" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-black shadow-sm">Open in Chrome Now</button>' : '') +
+              '<button type="button" id="copyAppUrlBtn" data-action="copy-app-url" class="mt-2 w-full py-2.5 px-3 rounded-xl bg-[#1D1548] hover:bg-[#35207A] text-[#FFFFFF] text-xs font-black shadow-sm">' +
+              'Copy App Link to Paste in Browser' +
+              '</button>' +
+              '</div>';
+          } else if (selectedEnv === 'android-chrome') {
+            html = installCard('Android Chrome / Edge / Brave:', [
+              'Tap the <strong>⋮</strong> menu (top-right, or bottom-right in Edge).',
+              'Tap <strong>Install app</strong> (or <strong>Add to Home screen</strong>).',
+              'Tap <strong>Install</strong>. Launch BTV 26/27 from your Home Screen — it runs full-screen and offline.'
+            ]);
+          } else if (selectedEnv === 'ios-safari') {
+            html = installCard('iPhone / iPad — Safari:', [
+              'Tap the <strong>Share</strong> button (square with an up arrow) in the toolbar.',
+              'Scroll down and tap <strong>Add to Home Screen</strong>. (Keep <strong>Open as Web App</strong> switched on.)',
+              'Tap <strong>Add</strong> in the top-right. Open it from your Home Screen.'
+            ]);
+          } else if (selectedEnv === 'ios-other') {
+            html = installCard('iPhone / iPad — Chrome, Edge, Firefox:', [
+              'iOS 16.4+ : tap <strong>Share</strong> (or the <strong>•••</strong> menu) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.',
+              'No <strong>Add to Home Screen</strong> option? Copy the link below and open it in <strong>Safari</strong>, then use Share → Add to Home Screen.'
+            ]) + '<button type="button" id="copyAppUrlBtn" data-action="copy-app-url" class="w-full py-2.5 px-3 rounded-xl bg-[#1D1548] hover:bg-[#35207A] text-[#FFFFFF] text-xs font-black shadow-sm">Copy App Link for Safari</button>';
+          } else if (selectedEnv === 'samsung-other') {
+            html = installCard('Samsung Internet / Firefox / other Android browsers:', [
+              'Open the browser menu (<strong>≡</strong> at the bottom or <strong>⋮</strong> at the top-right).',
+              'Tap <strong>Add page to</strong> → <strong>Home screen</strong> (Firefox: <strong>Install</strong>).',
+              'Confirm, then launch it from your Home Screen with no mobile reception needed.'
+            ]);
+          } else if (selectedEnv === 'desktop') {
+            html = installCard('Desktop Chrome / Edge / Brave:', [
+              'Click the <strong>Install</strong> icon (monitor with a down arrow) at the right end of the address bar.',
+              'Or open the <strong>⋮ / •••</strong> menu → <strong>Install BTV 26/27</strong> (Edge: Apps → Install this site as an app).',
+              'It opens in its own window and keeps working offline.'
+            ]);
+          } else {
+            html = installCard('Mac Safari / desktop Firefox:', [
+              '<strong>Safari (macOS Sonoma+):</strong> File menu → <strong>Add to Dock…</strong>.',
+              '<strong>Firefox desktop</strong> can\'t install web apps — bookmark this page (<strong>Ctrl/Cmd + D</strong>) and it will still load from cache offline.',
+              'For the best experience use Chrome or Edge and tap <strong>Install</strong> again.'
+            ]);
+          }
+
+          bodyEl.innerHTML = html;
+        }
+
+        /* --------------------------------------------------------------------
+           6. MELBOURNE AEDT CLOCK & TIME SIMULATOR
+           -------------------------------------------------------------------- */
+        var SIM_CONFIG = {all:{startIso:'2026-12-28T12:00:00+11:00',spanMins:5280,startLabel:'Mon noon',endLabel:'Fri 4 AM'},mon:{startIso:'2026-12-28T12:00:00+11:00',spanMins:720,startLabel:'Noon',endLabel:'Midnight'},tue:{startIso:'2026-12-29T12:00:00+11:00',spanMins:900,startLabel:'Noon',endLabel:'3 AM'},wed:{startIso:'2026-12-30T12:00:00+11:00',spanMins:900,startLabel:'Noon',endLabel:'3 AM'},thu:{startIso:'2026-12-31T12:00:00+11:00',spanMins:960,startLabel:'Noon',endLabel:'4 AM'}};
+
+        function getEffectiveNowMs() {
+          if (simActive) {
+            var cfg = SIM_CONFIG[simDay] || SIM_CONFIG.all;
+            return Date.parse(cfg.startIso) + (simMinutes * 60000);
+          }
+          return Date.now();
+        }
+
+        function formatMelbourneTime(ms) {
+          try {
+            return new Intl.DateTimeFormat('en-AU', {
+              timeZone: 'Australia/Melbourne',
+              weekday: 'short',
+              hour: 'numeric',
+              minute: '2-digit',
+              hour12: true
+            }).format(new Date(ms));
+          } catch (err) {
+            return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+          }
+        }
+
+        function isLiveMarkerVisible() {
+          if (activeView !== 'schedule') return false;
+          var marker = document.getElementById('liveNowMarker');
+          if (!marker) return false;
+          var rect = marker.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return false;
+          var dayTabs = document.getElementById('dayTabsBar');
+          var headerEl = document.getElementById('appHeader');
+          var topBound = (dayTabs && dayTabs.offsetHeight)
+            ? dayTabs.getBoundingClientRect().bottom
+            : (headerEl ? headerEl.getBoundingClientRect().bottom : 0);
+          var bottomNav = document.querySelector('.bottom-nav');
+          var bottomBound = (bottomNav && bottomNav.offsetHeight)
+            ? bottomNav.getBoundingClientRect().top
+            : window.innerHeight;
+          return rect.bottom > topBound + 20 && rect.top < bottomBound - 20;
+        }
+
+        function updateJumpNowVisibility() {
+          var jumpBtn = document.getElementById('jumpNowBtn');
+          if (!jumpBtn) return;
+          jumpBtn.classList.toggle('hidden', !hasLiveTarget || isLiveMarkerVisible());
+        }
+
+        function updateClockAndLiveSummary() {
+          var nowMs = getEffectiveNowMs();
+          var clockEl = document.getElementById('melbourneClockText');
+          var summaryEl = document.getElementById('liveStatusSummary');
+          var simReadout = document.getElementById('simCurrentReadout');
+
+          var formatted = formatMelbourneTime(nowMs);
+          if (clockEl) {
+            clockEl.textContent = (simActive ? 'SIM • ' : 'AEDT • ') + formatted;
+          }
+          if (simReadout) {
+            simReadout.textContent = formatted;
+          }
+
+          var liveItem = DEFAULT_SCHEDULE.find(function (item) {
+            return nowMs >= Date.parse(item.startIso) && nowMs < Date.parse(item.endIso);
+          });
+
+          var firstStart = Date.parse(DEFAULT_SCHEDULE[0].startIso);
+          var lastEnd = Date.parse(DEFAULT_SCHEDULE[DEFAULT_SCHEDULE.length - 1].endIso);
+          var isFestivalWindow = nowMs >= firstStart && nowMs <= lastEnd;
+
+          if (liveItem) {
+            if (summaryEl) summaryEl.textContent = 'LIVE NOW: ' + DEFAULT_SCHEDULE.filter(function (i) { return nowMs >= Date.parse(i.startIso) && nowMs < Date.parse(i.endIso); }).map(function (i) { return i.name + ' (' + STAGES[i.stage] + ')'; }).join(' • ');
+            hasLiveTarget = true;
+          } else if (nowMs < firstStart) {
+            if (summaryEl) summaryEl.textContent = 'Music starts Mon 28 Dec, 12:00 PM';
+            hasLiveTarget = false;
+          } else if (isFestivalWindow) {
+            var nextItem = DEFAULT_SCHEDULE.find(function (item) {
+              return Date.parse(item.startIso) > nowMs;
+            });
+            if (summaryEl) {
+              summaryEl.textContent = nextItem ? ('Up Next: ' + nextItem.name + ' (' + nextItem.timeText.split('–')[0].trim() + ')') : 'Changeover at BTV';
+            }
+            hasLiveTarget = true;
+          } else {
+            if (summaryEl) summaryEl.textContent = 'BTV 26/27 Wrapped • Drive Safely Home';
+            hasLiveTarget = false;
+          }
+          updateJumpNowVisibility();
+        }
+
+        function syncSimControlsUI() {
+          var activeBtn = document.getElementById('simToggleActiveBtn');
+          if (activeBtn) {
+            if (simActive) {
+              activeBtn.textContent = 'Disable Sim';
+              activeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black bg-[#C81E1E] text-white';
+            } else {
+              activeBtn.textContent = 'Enable Sim';
+              activeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600 text-white';
+            }
+          }
+
+          ['all', 'mon', 'tue', 'wed', 'thu'].forEach(function (d) {
+            var btn = document.getElementById('simDay' + d.charAt(0).toUpperCase() + d.slice(1));
+            if (!btn) return;
+            if (simDay === d) {
+              btn.className = 'py-1.5 px-2 rounded-xl text-xs font-extrabold border border-[#FFB000] bg-[#FFB000] text-[#1D1548]';
+            } else {
+              btn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold border border-white/20 bg-white/10 text-white';
+            }
+          });
+
+          var cfg = SIM_CONFIG[simDay] || SIM_CONFIG.all;
+          var slider = document.getElementById('simSlider');
+          var startLbl = document.getElementById('simRangeStart');
+          var endLbl = document.getElementById('simRangeEnd');
+          if (slider) {
+            slider.max = String(cfg.spanMins);
+            if (simMinutes > cfg.spanMins) simMinutes = Math.floor(cfg.spanMins / 2);
+            slider.value = String(simMinutes);
+          }
+          if (startLbl) startLbl.textContent = cfg.startLabel;
+          if (endLbl) endLbl.textContent = cfg.endLabel;
+        }
+
+        /* --------------------------------------------------------------------
+           7. FILTERING, COUNTS & HTML ESCAPING
+           -------------------------------------------------------------------- */
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function updateLegendCountsAndChips() {
+          var counts = {
+            all: DEFAULT_SCHEDULE.length,
+            ticked: 0,
+            veryhigh: 0,
+            high: 0,
+            modhigh: 0,
+            neutral: 0,
+            low: 0,
+            break: 0
+          };
+
+          DEFAULT_SCHEDULE.forEach(function (item) {
+            var t = state.tiers[item.id] || item.tier;
+            if (Object.prototype.hasOwnProperty.call(counts, t)) {
+              counts[t] += 1;
+            }
+            if (state.ticked[item.id]) {
+              counts.ticked += 1;
+            }
+          });
+
+          Object.keys(counts).forEach(function (key) {
+            var countEl = document.getElementById('count-' + key);
+            if (countEl) countEl.textContent = '(' + counts[key] + ')';
+
+            var chipEl = document.getElementById('chip-' + key);
+            if (chipEl) {
+              chipEl.className = 'filter-chip' + (activeFilters.has(key) ? (' active-' + key) : '');
+            }
+          });
+
+          var planCounter = document.getElementById('myPlanCounter');
+          if (planCounter) {
+            planCounter.textContent = counts.ticked + ' Ticked';
+          }
+        }
+
+        function itemMatchesActiveFilters(item) {
+          if (activeStage !== 'all' && (activeStage === 'X' ? 'USCQ'.indexOf(item.stage) < 0 : item.stage !== activeStage)) return false;
+          var searchInput = document.getElementById('scheduleSearchInput');
+          var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+          if (query) {
+            var noteText = (state.notes[item.id] || '').toLowerCase();
+            var hay = (item.name + ' ' + item.genre + ' ' + item.vibe + ' ' + STAGES[item.stage] + ' ' + noteText + ' ' + item.timeText).toLowerCase();
+            if (hay.indexOf(query) === -1) return false;
+          }
+
+          if (activeFilters.has('all')) return true;
+
+          var tier = state.tiers[item.id] || item.tier;
+          var isTicked = !!state.ticked[item.id];
+          var tierFilters = ['veryhigh', 'high', 'modhigh', 'neutral', 'low', 'break'].filter(function (f) {
+            return activeFilters.has(f);
+          });
+
+          if (activeFilters.has('ticked') && tierFilters.length > 0) {
+            return isTicked && tierFilters.indexOf(tier) !== -1;
+          }
+          if (activeFilters.has('ticked')) {
+            return isTicked;
+          }
+          return tierFilters.indexOf(tier) !== -1;
+        }
+
+        /* --------------------------------------------------------------------
+           8. RENDER SCHEDULE & CUSTOMIZE VIEWS
+           -------------------------------------------------------------------- */
+        function renderSchedule() {
+          document.querySelectorAll('[data-stage]').forEach(function (b) { b.classList.toggle('active-all', b.getAttribute('data-stage') === activeStage); });
+          var container = document.getElementById('scheduleListContainer');
+          var titleEl = document.getElementById('dayHeadingTitle');
+          var subEl = document.getElementById('dayHeadingSubtitle');
+          if (!container) return;
+
+          ['all', 'mon', 'tue', 'wed', 'thu'].forEach(function (d) {
+            var tab = document.getElementById('dayTab' + d.charAt(0).toUpperCase() + d.slice(1));
+            if (!tab) return;
+            if (activeDay === d) {
+              tab.className = 'py-2.5 px-1.5 min-h-[3.1rem] rounded-2xl border-2 border-[#1D1548] bg-[#1D1548] text-[#FFFFFF] text-center transition font-extrabold text-xs sm:text-sm shadow-sm';
+            } else {
+              tab.className = 'py-2.5 px-1.5 min-h-[3.1rem] rounded-2xl border-2 border-[#CFC8F0] bg-[#FFFFFF] text-[#1D1548] hover:bg-[#E3DFF8] text-center transition font-extrabold text-xs sm:text-sm';
+            }
+          });
+
+          var info = DAY_INFO[activeDay] || DAY_INFO.all;
+          if (titleEl) titleEl.textContent = info.title;
+          if (subEl) subEl.textContent = info.subtitle;
+
+          var nowMs = getEffectiveNowMs();
+          var visibleItems = DEFAULT_SCHEDULE.filter(function (item) {
+            var dayMatch = activeDay === 'all' || item.day === activeDay;
+            return dayMatch && itemMatchesActiveFilters(item);
+          });
+
+          if (visibleItems.length === 0) {
+            container.innerHTML =
+              '<div class="col-span-full bg-[#FFFFFF] rounded-2xl border border-[#CFC8F0] p-6 text-center">' +
+              '<p class="text-sm font-black text-[#1D1548]">No sets match your active filters' + (activeDay === 'all' ? '.' : ' on this day.') + '</p>' +
+              '<p class="text-xs text-[#4B4570] mt-1">Tap <strong>All Sets</strong> in the filter bar above or clear your search box.</p>' +
+              '</div>';
+            return;
+          }
+
+          var htmlParts = [];
+          var nowDividerInserted = false;
+          var lastRenderedDay = null;
+          var rangeFirstStart = Date.parse(visibleItems[0].startIso);
+          var rangeLastEnd = Date.parse(visibleItems[visibleItems.length - 1].endIso);
+
+          visibleItems.forEach(function (item) {
+            var startMs = Date.parse(item.startIso);
+            var endMs = Date.parse(item.endIso);
+            var tier = state.tiers[item.id] || item.tier;
+            var note = Object.prototype.hasOwnProperty.call(state.notes, item.id) ? state.notes[item.id] : item.note;
+            var isTicked = !!state.ticked[item.id];
+            var isLive = nowMs >= startMs && nowMs < endMs;
+            var isPast = nowMs >= endMs;
+
+            if (activeDay === 'all' && item.day !== lastRenderedDay) {
+              lastRenderedDay = item.day;
+              var sectionInfo = DAY_INFO[item.day];
+              if (sectionInfo) {
+                htmlParts.push(
+                  '<div class="pt-2 pb-0.5 col-span-full">' +
+                  '<div class="px-3.5 py-2.5 rounded-2xl bg-[#1D1548] text-[#FFFFFF] border-l-4 border-[#FFB000] shadow-sm">' +
+                  '<div class="font-editorial text-sm sm:text-base font-black leading-tight">' + escapeHtml(sectionInfo.title) + '</div>' +
+                  '<div class="text-[11px] text-[#DCD6FF] font-medium mt-0.5">' + escapeHtml(sectionInfo.subtitle) + '</div>' +
+                  '</div>' +
+                  '</div>'
+                );
+              }
+            }
+
+            if (!nowDividerInserted && !isLive && !isPast && nowMs >= rangeFirstStart && nowMs <= rangeLastEnd) {
+              nowDividerInserted = true;
+              htmlParts.push(
+                '<div id="liveNowMarker" class="flex items-center gap-2 py-1 col-span-full">' +
+                '<span class="px-2.5 py-0.5 rounded-full bg-[#C81E1E] text-white text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm">' +
+                '<span class="w-2 h-2 rounded-full bg-white live-pulse-dot"></span>' +
+                '<span>NOW • ' + escapeHtml(formatMelbourneTime(nowMs)) + '</span>' +
+                '</span>' +
+                '<div class="flex-1 h-0.5 bg-[#C81E1E]/50 rounded-full"></div>' +
+                '</div>'
+              );
+            }
+
+            if (isLive) nowDividerInserted = true;
+
+            var cardClasses = 'set-card tier-' + tier + (isLive ? ' is-live' : '') + (isPast ? ' is-past' : '');
+            var badgeHtml =
+              '<span class="tier-badge badge-' + tier + '">' +
+              (tier === 'veryhigh' ? getBootBadgeSvg() : '') +
+              '<span>' + escapeHtml(TIER_LABELS[tier] || tier) + '</span>' +
+              '</span>';
+
+            var liveBadgeHtml = isLive
+              ? '<span class="px-2 py-0.5 rounded-full bg-[#C81E1E] text-white text-[10px] font-black uppercase tracking-wider">LIVE</span>'
+              : '';
+
+            var progressHtml = '';
+            if (isLive) {
+              var pct = Math.max(2, Math.min(99, Math.round(((nowMs - startMs) / (endMs - startMs)) * 100)));
+              progressHtml =
+                '<div class="mt-2.5 pt-2 border-t border-[#C81E1E]/25">' +
+                '<div class="flex items-center justify-between text-[11px] font-extrabold text-[#C81E1E] mb-1">' +
+                '<span>ON STAGE NOW</span>' +
+                '<span>' + pct + '% elapsed</span>' +
+                '</div>' +
+                '<div class="w-full h-2 rounded-full bg-[#C81E1E]/15 overflow-hidden">' +
+                '<div class="h-full rounded-full bg-[#C81E1E]" style="width:' + pct + '%"></div>' +
+                '</div>' +
+                '</div>';
+            }
+
+            htmlParts.push(
+              '<article data-item-id="' + item.id + '" ' + (isLive ? 'id="liveNowMarker" ' : '') + 'class="' + cardClasses + '">' +
+              (tier === 'veryhigh' ? getBootWatermarkSvg() : '') +
+              '<div class="flex items-start justify-between gap-3 relative z-10">' +
+              '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-1.5 flex-wrap mb-1">' +
+              '<span class="text-xs sm:text-[13px] font-extrabold text-[#1D1548]">' + escapeHtml(item.timeText) + '</span>' +
+              badgeHtml +
+              liveBadgeHtml +
+              '</div>' +
+              '<h3 class="act-title font-editorial text-base sm:text-lg font-black text-[#1D1548] leading-snug">' +
+              escapeHtml(item.name) +
+              '</h3>' +
+              '<div class="text-xs font-bold text-[#4B4570] mt-0.5">' + '<span class="stage-tag st-' + item.stage + '">' + escapeHtml(STAGES[item.stage]) + '</span> ' + escapeHtml(item.genre) + '</div>' + (item.vibe ? '<div class="vibe">' + escapeHtml(item.vibe) + '</div>' : '') +
+              (note ? '<p class="text-xs text-[#2E2860] mt-1.5 leading-relaxed whitespace-pre-line">' + escapeHtml(note) + '</p>' : '') +
+              '</div>' +
+              '<button type="button" data-action="toggle-tick" data-id="' + item.id + '" aria-pressed="' + (isTicked ? 'true' : 'false') + '" aria-label="Tick ' + escapeHtml(item.name) + ' for My Plan" class="plan-check-btn' + (isTicked ? ' checked' : '') + '">' +
+              '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<polyline points="20 6 9 17 4 12"></polyline>' +
+              '</svg>' +
+              '</button>' +
+              '</div>' +
+              progressHtml +
+              '</article>'
+            );
+          });
+
+          container.innerHTML = htmlParts.join('');
+          updateJumpNowVisibility();
+        }
+
+        function renderCustomize() {
+          var container = document.getElementById('customizeListContainer');
+          if (!container) return;
+
+          ['all', 'mon', 'tue', 'wed', 'thu'].forEach(function (d) {
+            var btn = document.getElementById('custFilter-' + d);
+            if (!btn) return;
+            if (customDayFilter === d) {
+              btn.className = 'px-2 py-2.5 rounded-xl text-xs font-extrabold bg-[#1D1548] text-white border border-[#1D1548]';
+            } else {
+              btn.className = 'px-2 py-2.5 rounded-xl text-xs font-bold bg-[#F0EEFC] text-[#1D1548] border border-[#CFC8F0]';
+            }
+          });
+
+          var searchInput = document.getElementById('customSearchInput');
+          var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+          var filtered = DEFAULT_SCHEDULE.filter(function (item) {
+            if (customDayFilter !== 'all' && item.day !== customDayFilter) return false;
+            if (!query) return true;
+            var noteText = (state.notes[item.id] || '').toLowerCase();
+            return (item.name + ' ' + item.genre + ' ' + item.vibe + ' ' + STAGES[item.stage] + ' ' + noteText).toLowerCase().indexOf(query) !== -1;
+          });
+
+          if (filtered.length === 0) {
+            container.innerHTML =
+              '<div class="col-span-full bg-[#FFFFFF] rounded-2xl border border-[#CFC8F0] p-6 text-center text-xs sm:text-sm font-bold text-[#4B4570]">' +
+              'No matching sets found in this filter.' +
+              '</div>';
+            return;
+          }
+
+          var tagOptions = [
+            { key: 'veryhigh', label: 'Must See' },
+            { key: 'high', label: 'Front & Centre' },
+            { key: 'modhigh', label: 'Worth a Wander' },
+            { key: 'neutral', label: 'Maybe / Wildcard' },
+            { key: 'low', label: 'Not My Vibe' },
+            { key: 'break', label: 'Festival Traditions' }
+          ];
+
+          var dayShort = { mon: 'Mon 28', tue: 'Tue 29', wed: 'Wed 30', thu: 'Thu 31' };
+
+          var htmlParts = filtered.map(function (item) {
+            var currentTier = state.tiers[item.id] || item.tier;
+            var currentNote = Object.prototype.hasOwnProperty.call(state.notes, item.id) ? state.notes[item.id] : item.note;
+
+            var pillsHtml = tagOptions.map(function (opt) {
+              var isSelected = currentTier === opt.key;
+              return (
+                '<button type="button" data-action="set-tier" data-id="' + item.id + '" data-tier="' + opt.key + '" class="cust-tier-btn' + (isSelected ? (' selected-' + opt.key) : '') + '">' +
+                escapeHtml(opt.label) +
+                '</button>'
+              );
+            }).join('');
+
+            return (
+              '<div class="bg-[#FFFFFF] rounded-2xl border-2 border-[#CFC8F0] p-3.5 shadow-sm">' +
+              '<div class="flex items-start justify-between gap-2 mb-2">' +
+              '<div>' +
+              '<span class="text-[11px] font-black uppercase tracking-wider text-[#4B4570]">' + dayShort[item.day] + ' • ' + escapeHtml(item.timeText) + '</span>' +
+              '<h3 class="font-editorial text-base font-black text-[#1D1548] leading-snug">' + escapeHtml(item.name) + '</h3>' +
+              '<div class="text-xs font-semibold text-[#4B4570]">' + escapeHtml(item.genre) + '</div>' +
+              '</div>' +
+              '<span class="tier-badge badge-' + currentTier + '">' + escapeHtml(TIER_LABELS[currentTier]) + '</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 my-2.5">' +
+              pillsHtml +
+              '</div>' +
+              '<div>' +
+              '<div class="flex items-center justify-between gap-2 mb-1">' +
+              '<label for="note-area-' + item.id + '" class="block text-[11px] font-extrabold text-[#4B4570]">Personal Note:</label>' +
+              '<span class="text-[10px] font-semibold text-[#7A6A5E]">Drag bottom-right corner to resize</span>' +
+              '</div>' +
+              '<textarea id="note-area-' + item.id + '" rows="3" data-note-id="' + item.id + '" placeholder="Add your own note for this set..." class="cust-note-input">' + escapeHtml(currentNote) + '</textarea>' +
+              '</div>' +
+              '</div>'
+            );
+          });
+
+          container.innerHTML = htmlParts.join('');
+        }
+
+        function renderAll() {
+          updateClockAndLiveSummary();
+          updateLegendCountsAndChips();
+          if (activeView === 'schedule') {
+            renderSchedule();
+          } else {
+            renderCustomize();
+          }
+          var sharePanel = document.getElementById('shareJsonPanel');
+          if (sharePanel && !sharePanel.classList.contains('hidden')) {
+            populateShareJsonTextarea();
+          }
+        }
+
+        /* --------------------------------------------------------------------
+           9. SHARE / BACKUP & IMPORT JSON CODE HELPERS (v10 COMPATIBLE)
+           -------------------------------------------------------------------- */
+        function buildShareJsonPayload() {
+          var shared = buildSharedData();
+          return {
+            app: 'btv-2027',
+            ticks: shared.ticks,
+            custom: shared.custom
+          };
+        }
+
+        function populateShareJsonTextarea() {
+          var ta = document.getElementById('shareJsonTextarea');
+          if (!ta) return;
+          ta.value = JSON.stringify(buildShareJsonPayload());
+        }
+
+        function handleCopyShareJson() {
+          var ta = document.getElementById('shareJsonTextarea');
+          if (!ta) return;
+          if (!ta.value.trim()) {
+            populateShareJsonTextarea();
+          }
+          var payloadStr = ta.value;
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(payloadStr).then(function () {
+              showToast('Share JSON code copied to clipboard!');
+            }).catch(function () {
+              var copied = copyTextFallback(payloadStr);
+              showToast(copied ? 'Share JSON code copied to clipboard!' : 'Select and copy the JSON text from the box.');
+            });
+          } else {
+            var copied = copyTextFallback(payloadStr);
+            showToast(copied ? 'Share JSON code copied to clipboard!' : 'Select and copy the JSON text from the box.');
+          }
+        }
+
+        function handleNativeShareJson() {
+          var ta = document.getElementById('shareJsonTextarea');
+          if (!ta) return;
+          if (!ta.value.trim()) {
+            populateShareJsonTextarea();
+          }
+          var payloadStr = ta.value;
+          if (navigator.share) {
+            navigator.share({
+              title: 'BTV 26/27 • My Sup\' Timetable Picks',
+              text: payloadStr
+            }).catch(function () {});
+          }
+        }
+
+        function handleImportShareJson() {
+          var ta = document.getElementById('shareJsonTextarea');
+          if (!ta) return;
+          var raw = ta.value.trim();
+          if (!raw) {
+            showToast('Paste a JSON share code into the box first.');
+            return;
+          }
+
+          var parsed = null;
+          try {
+            parsed = JSON.parse(raw);
+          } catch (err) {
+            showToast('Invalid JSON code — check that the full code was pasted.');
+            return;
+          }
+
+          if (!parsed || typeof parsed !== 'object') {
+            showToast('Invalid share code format.');
+            return;
+          }
+
+          var ticks, custom;
+          if (parsed.app === 'btv-2027' || Array.isArray(parsed.ticks) || (parsed.custom && typeof parsed.custom === 'object')) {
+            // Native share code (same format as index.html)
+            ticks = parsed.ticks;
+            custom = (parsed.custom && typeof parsed.custom === 'object') ? parsed.custom : undefined;
+          } else if (parsed.overrides || parsed.tiers || parsed.notes || parsed.ticked) {
+            // Older MMF-only codes
+            var legacy = legacyToShared(parsed);
+            ticks = legacy.ticks;
+            custom = legacy.custom;
+          } else {
+            showToast('Invalid share code.');
+            return;
+          }
+
+          applySharedData(ticks, custom, 'picks');
+          saveState();
+          renderAll();
+          showToast('Loaded lineup & picks!');
+        }
+
+        /* --------------------------------------------------------------------
+           10. CONFIRMATION MODAL & DOCUMENT-LEVEL EVENT DELEGATION
+           -------------------------------------------------------------------- */
+        function openConfirmModal(type) {
+          pendingConfirmType = type;
+          var modal = document.getElementById('confirmActionModal');
+          var titleEl = document.getElementById('confirmModalTitle');
+          var bodyEl = document.getElementById('confirmModalBody');
+          var proceedBtn = document.getElementById('confirmModalProceedBtn');
+          if (!modal || !titleEl || !bodyEl || !proceedBtn) return;
+
+          if (type === 'blank') {
+            titleEl.textContent = 'Clear All Tags (Blank Slate)?';
+            bodyEl.textContent =
+              'This will set every non-tradition act to Maybe / Wildcard so you can tag the lineup from scratch. Your personal notes and ticked checkboxes will stay untouched.';
+            proceedBtn.textContent = 'Yes, Clear All Tags';
+            proceedBtn.className = 'px-4 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-xs sm:text-sm font-black text-[#FFFFFF] shadow-sm';
+          } else {
+            titleEl.textContent = 'Apply DookScremp\'s Picks?';
+            bodyEl.textContent =
+              'This replaces the tag and note on every set with DookScremp\'s picks (including D Train & Mondo Freaks as Must See). Your own tag changes and notes will be overwritten; your ticked checkboxes stay untouched.';
+            proceedBtn.textContent = 'Yes, Apply Picks';
+            proceedBtn.className = 'px-4 py-2.5 rounded-xl bg-[#C81E66] hover:bg-[#8E2E23] text-xs sm:text-sm font-black text-[#FFFFFF] shadow-sm';
+          }
+
+          modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+          pendingConfirmType = null;
+          var modal = document.getElementById('confirmActionModal');
+          if (modal) modal.classList.add('hidden');
+        }
+
+        function executeConfirmedAction() {
+          var actionType = pendingConfirmType;
+          closeConfirmModal();
+
+          if (actionType === 'blank') {
+            DEFAULT_SCHEDULE.forEach(function (item) {
+              if (item.tier !== 'break') {
+                state.tiers[item.id] = 'neutral';
+              }
+            });
+            saveState();
+            renderAll();
+            showToast('All tags cleared to Maybe / Wildcard (Blank Slate)!');
+          } else if (actionType === 'reset') {
+            applySharedData(undefined, {}, 'picks');
+            saveState();
+            renderAll();
+            showToast('Applied DookScremp\'s picks!');
+          }
+        }
+
+        // Unified Input Listener (Search boxes, Personal Note textareas, Time Simulator slider)
+        document.addEventListener('input', function (e) {
+          var target = e.target;
+          if (!target) return;
+
+          if (target.id === 'scheduleSearchInput') {
+            var sClr = document.getElementById('clearScheduleSearchBtn');
+            if (sClr) {
+              if (target.value.trim()) sClr.classList.remove('hidden');
+              else sClr.classList.add('hidden');
+            }
+            renderSchedule();
+            return;
+          }
+
+          if (target.id === 'customSearchInput') {
+            var cClr = document.getElementById('clearCustomSearchBtn');
+            if (cClr) {
+              if (target.value.trim()) cClr.classList.remove('hidden');
+              else cClr.classList.add('hidden');
+            }
+            renderCustomize();
+            return;
+          }
+
+          if (target.hasAttribute('data-note-id')) {
+            var noteId = target.getAttribute('data-note-id');
+            state.notes[noteId] = target.value;
+            saveState();
+            return;
+          }
+
+          if (target.id === 'simSlider') {
+            simMinutes = parseInt(target.value, 10) || 0;
+            simActive = true;
+            syncSimControlsUI();
+            updateClockAndLiveSummary();
+            if (activeView === 'schedule') {
+              renderSchedule();
+            }
+            return;
+          }
+        });
+
+        // Unified Click Delegation Listener
+        document.addEventListener('click', function (e) {
+          if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop')) {
+            e.target.classList.add('hidden');
+            pendingConfirmType = null;
+            return;
+          }
+
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+
+          var action = btn.getAttribute('data-action');
+
+			
+			if (action === 'map-zoom-in' && inlineMapCtrl) { inlineMapCtrl.zoomIn(); return; }
+			if (action === 'map-zoom-out' && inlineMapCtrl) { inlineMapCtrl.zoomOut(); return; }
+			if (action === 'map-reset' && inlineMapCtrl) { inlineMapCtrl.fit(); return; }
+			if (action === 'open-map-fullscreen') {
+			  var fsm = document.getElementById('mapFullscreenModal');
+			  if (fsm) {
+				fsm.classList.remove('hidden');
+				if (fsMapCtrl) requestAnimationFrame(function () { fsMapCtrl.fit(); });
+			  }
+			  return;
+			}
+			if (action === 'close-map-fullscreen') {
+			  var fsmClose = document.getElementById('mapFullscreenModal');
+			  if (fsmClose) fsmClose.classList.add('hidden');
+			  return;
+			}
+			if (action === 'fs-map-zoom-in' && fsMapCtrl) { fsMapCtrl.zoomIn(); return; }
+			if (action === 'fs-map-zoom-out' && fsMapCtrl) { fsMapCtrl.zoomOut(); return; }
+			if (action === 'fs-map-reset' && fsMapCtrl) { fsMapCtrl.fit(); return; }
+
+          if (action === 'switch-view') {
+			  var view = btn.getAttribute('data-view');
+			  activeView = view;
+			  var views = {
+				schedule: document.getElementById('scheduleView'),
+				customize: document.getElementById('customizeView'),
+				info: document.getElementById('infoView')
+			  };
+			  var navBtns = {
+				schedule: document.getElementById('navScheduleBtn'),
+				customize: document.getElementById('navCustomizeBtn'),
+				info: document.getElementById('navInfoBtn')
+			  };
+			  var activeCls = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition bg-[#1D1548] text-[#FFFFFF] shadow-sm';
+			  var inactiveCls = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition text-[#1D1548] hover:bg-white/50';
+
+			  Object.keys(views).forEach(function (k) {
+				if (views[k]) views[k].classList.toggle('hidden', k !== view);
+				if (navBtns[k]) navBtns[k].className = (k === view) ? activeCls : inactiveCls;
+			  });
+
+			  syncNavUI();
+			  renderAll();
+			  if (view === 'info' && inlineMapCtrl) {
+				requestAnimationFrame(function () { inlineMapCtrl.fit(); });
+			  }
+			  window.scrollTo({ top: 0, behavior: 'auto' });
+			  return;
+			}
+
+          if (action === 'toggle-filters') {
+            var fg = document.getElementById('legendFilterGrid');
+            var fbtn = document.getElementById('toggleFiltersBtn');
+            if (fg) {
+              var nowHidden = fg.classList.toggle('hidden');
+              if (fbtn) {
+                fbtn.textContent = nowHidden ? 'Filters' : 'Hide';
+                fbtn.setAttribute('aria-expanded', nowHidden ? 'false' : 'true');
+              }
+              requestAnimationFrame(updateHeaderHeightVar);
+            }
+            return;
+          }
+
+          if (action === 'scroll-top') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+
+          if (action === 'select-day') {
+            activeDay = btn.getAttribute('data-day') || 'all';
+            renderSchedule();
+            return;
+          }
+
+          if (action === 'toggle-filter') {
+            var f = btn.getAttribute('data-filter');
+            if (f === 'all') {
+              activeStage = 'all';
+              activeFilters.clear();
+              activeFilters.add('all');
+            } else {
+              activeFilters.delete('all');
+              if (activeFilters.has(f)) {
+                activeFilters.delete(f);
+              } else {
+                activeFilters.add(f);
+              }
+              if (activeFilters.size === 0) {
+                activeFilters.add('all');
+              }
+            }
+            updateLegendCountsAndChips();
+            renderSchedule();
+            return;
+          }
+
+          if (action === 'toggle-tick') {
+            var id = btn.getAttribute('data-id');
+            if (state.ticked[id]) {
+              delete state.ticked[id];
+            } else {
+              state.ticked[id] = true;
+            }
+            saveState();
+            updateLegendCountsAndChips();
+            renderSchedule();
+            return;
+          }
+
+          if (action === 'set-tier') {
+            var targetId = btn.getAttribute('data-id');
+            var newTier = btn.getAttribute('data-tier');
+            if (!targetId || !newTier) return;
+
+            if (newTier === 'veryhigh') {
+              var previousBootName = null;
+              DEFAULT_SCHEDULE.forEach(function (item) {
+                if (item.id !== targetId && state.tiers[item.id] === 'veryhigh') {
+                  state.tiers[item.id] = 'high';
+                  previousBootName = item.name;
+                }
+              });
+              state.tiers[targetId] = 'veryhigh';
+              saveState();
+              renderAll();
+              var awardedAct = DEFAULT_SCHEDULE.find(function (x) { return x.id === targetId; });
+              if (previousBootName) {
+                showToast('Must See moved to ' + (awardedAct ? awardedAct.name : targetId) + ' (' + previousBootName + ' → Front & Centre)');
+              } else {
+                showToast('Must See awarded to ' + (awardedAct ? awardedAct.name : targetId) + '!');
+              }
+            } else {
+              state.tiers[targetId] = newTier;
+              saveState();
+              renderAll();
+            }
+            return;
+          }
+
+          if (action === 'custom-day-filter') {
+            customDayFilter = btn.getAttribute('data-day') || 'all';
+            renderCustomize();
+            return;
+          }
+
+          if (action === 'prompt-blank-slate') {
+            openConfirmModal('blank');
+            return;
+          }
+
+          if (action === 'prompt-reset-defaults') {
+            openConfirmModal('reset');
+            return;
+          }
+
+          if (action === 'close-confirm-modal') {
+            closeConfirmModal();
+            return;
+          }
+
+          if (action === 'execute-confirmed-action') {
+            executeConfirmedAction();
+            return;
+          }
+
+          if (action === 'toggle-ants') {
+            toggleAnts();
+            return;
+          }
+
+          if (action === 'open-share-qr') {
+            var sq = document.getElementById('shareQrModal');
+            var nativeLinkBtn = document.getElementById('nativeShareLinkBtn');
+            if (nativeLinkBtn && navigator.share) nativeLinkBtn.classList.remove('hidden');
+            if (sq) sq.classList.remove('hidden');
+            return;
+          }
+
+          if (action === 'close-share-qr') {
+            var sqClose = document.getElementById('shareQrModal');
+            if (sqClose) sqClose.classList.add('hidden');
+            return;
+          }
+
+          if (action === 'copy-share-link') {
+            copyShareLink();
+            return;
+          }
+
+          if (action === 'native-share-link') {
+            if (navigator.share) {
+              navigator.share({
+                title: 'BTV 26/27 • Sup\' Pocket Timetable',
+                text: 'Offline pocket timetable for BTV 26/27 (28 Dec 2026 – 1 Jan 2027)',
+                url: SHARE_APP_URL
+              }).catch(function () {});
+            }
+            return;
+          }
+
+          if (action === 'open-guide') {
+            var gm = document.getElementById('guideModal');
+            if (gm) gm.classList.remove('hidden');
+            return;
+          }
+
+          if (action === 'close-guide') {
+            var gmClose = document.getElementById('guideModal');
+            if (gmClose) gmClose.classList.add('hidden');
+            return;
+          }
+
+          if (action === 'open-install') {
+            if (isStandaloneMode()) {
+              showToast('Already installed — you are running the app ✓');
+              return;
+            }
+            // One tap: fire the browser's native install prompt when it is available
+            if (promptNativeInstall()) return;
+            renderInstallModal();
+            var im = document.getElementById('installModal');
+            if (im) im.classList.remove('hidden');
+            return;
+          }
+
+          if (action === 'dismiss-install-banner') {
+            dismissInstallBanner();
+            return;
+          }
+
+          if (action === 'open-in-chrome') {
+            openInChromeIntent();
+            return;
+          }
+
+          if (action === 'switch-install-env') {
+            var envKey = btn.getAttribute('data-env');
+            renderInstallModal(envKey);
+            return;
+          }
+
+          if (action === 'copy-app-url') {
+            copyAppUrlToClipboard();
+            return;
+          }
+
+          if (action === 'close-install') {
+            var imClose = document.getElementById('installModal');
+            if (imClose) imClose.classList.add('hidden');
+            return;
+          }
+
+          if (action === 'trigger-native-install') {
+            var imDone = document.getElementById('installModal');
+            if (imDone) imDone.classList.add('hidden');
+            promptNativeInstall();
+            return;
+          }
+
+          if (action === 'toggle-sim-drawer') {
+            var drawer = document.getElementById('simDrawer');
+            if (drawer) {
+              drawer.classList.toggle('hidden');
+              syncSimControlsUI();
+            }
+            return;
+          }
+
+          if (action === 'toggle-sim-active') {
+            simActive = !simActive;
+            syncSimControlsUI();
+            renderAll();
+            return;
+          }
+
+          if (action === 'sim-day') {
+            simDay = btn.getAttribute('data-day') || 'mon';
+            if (simDay === 'all') simMinutes = 1510;
+            if (simDay === 'mon') simMinutes = 385;
+            if (simDay === 'mon') simMinutes = 360;
+            if (simDay === 'sun') simMinutes = 420;
+            simActive = true;
+            syncSimControlsUI();
+            renderAll();
+            return;
+          }
+
+          if (action === 'jump-now') {
+            if (activeView !== 'schedule') {
+              activeView = 'schedule';
+              var schedView = document.getElementById('scheduleView');
+              var custView = document.getElementById('customizeView');
+              var navSched = document.getElementById('navScheduleBtn');
+              var navCust = document.getElementById('navCustomizeBtn');
+              if (schedView) schedView.classList.remove('hidden');
+              if (custView) custView.classList.add('hidden');
+              if (navSched) navSched.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition bg-[#1D1548] text-[#FFFFFF] shadow-sm';
+              if (navCust) navCust.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition text-[#1D1548] hover:bg-white/50';
+              syncNavUI();
+              renderAll();
+            }
+            var nowMs = getEffectiveNowMs();
+            var targetItem = DEFAULT_SCHEDULE.find(function (item) {
+              return nowMs >= Date.parse(item.startIso) && nowMs < Date.parse(item.endIso);
+            }) || DEFAULT_SCHEDULE.find(function (item) {
+              return Date.parse(item.startIso) > nowMs;
+            });
+            if (targetItem && activeDay !== 'all' && activeDay !== targetItem.day) {
+              activeDay = targetItem.day;
+              renderSchedule();
+            }
+            if (!document.getElementById('liveNowMarker')) {
+              activeStage = 'all';
+              activeFilters.clear();
+              activeFilters.add('all');
+              var sInp = document.getElementById('scheduleSearchInput');
+              var sClr = document.getElementById('clearScheduleSearchBtn');
+              if (sInp) sInp.value = '';
+              if (sClr) sClr.classList.add('hidden');
+              updateLegendCountsAndChips();
+              renderSchedule();
+            }
+            var marker = document.getElementById('liveNowMarker');
+            if (marker) {
+              marker.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
+
+          if (action === 'clear-schedule-search') {
+            var sInp = document.getElementById('scheduleSearchInput');
+            var sClr = document.getElementById('clearScheduleSearchBtn');
+            if (sInp) sInp.value = '';
+            if (sClr) sClr.classList.add('hidden');
+            renderSchedule();
+            return;
+          }
+
+          if (action === 'clear-custom-search') {
+            var cInp = document.getElementById('customSearchInput');
+            var cClr = document.getElementById('clearCustomSearchBtn');
+            if (cInp) cInp.value = '';
+            if (cClr) cClr.classList.add('hidden');
+            renderCustomize();
+            return;
+          }
+
+          if (action === 'toggle-share-panel') {
+            var panel = document.getElementById('shareJsonPanel');
+            var toggleBtn = document.getElementById('toggleSharePanelBtn');
+            var nativeBtn = document.getElementById('nativeShareJsonBtn');
+            if (panel) {
+              var willOpen = panel.classList.contains('hidden');
+              panel.classList.toggle('hidden');
+              if (toggleBtn) {
+                toggleBtn.textContent = willOpen ? 'Hide Share / Import Code' : 'Show Share / Import Code';
+              }
+              if (nativeBtn && navigator.share) {
+                nativeBtn.classList.remove('hidden');
+              }
+              if (willOpen) {
+                populateShareJsonTextarea();
+              }
+            }
+            return;
+          }
+
+          if (action === 'refresh-share-json') {
+            populateShareJsonTextarea();
+            showToast('Generated latest JSON share code!');
+            return;
+          }
+
+          if (action === 'copy-share-json') {
+            handleCopyShareJson();
+            return;
+          }
+
+          if (action === 'native-share-json') {
+            handleNativeShareJson();
+            return;
+          }
+
+          if (action === 'import-share-json') {
+            handleImportShareJson();
+            return;
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeConfirmModal();
+            var gm = document.getElementById('guideModal');
+            var im = document.getElementById('installModal');
+            var sqEsc = document.getElementById('shareQrModal');
+            if (gm) gm.classList.add('hidden');
+            if (im) im.classList.add('hidden');
+            if (sqEsc) sqEsc.classList.add('hidden');
+          }
+        });
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          updateInstallButtonVisibility();
+          var imOpen = document.getElementById('installModal');
+          if (imOpen && !imOpen.classList.contains('hidden')) renderInstallModal();
+        });
+
+        window.addEventListener('appinstalled', function () {
+          deferredInstallPrompt = null;
+          updateInstallButtonVisibility();
+          showToast('BTV 26/27 installed for offline Sup\' use!');
+        });
+
+        try {
+          var dmq = window.matchMedia('(display-mode: standalone)');
+          var onDm = function () { updateInstallButtonVisibility(); };
+          if (dmq.addEventListener) dmq.addEventListener('change', onDm);
+          else if (dmq.addListener) dmq.addListener(onDm);
+        } catch (err) {}
+
+        /* ---------------- Gates Open -> Smoking Ceremony countdown ---------------- */
+        var GATES_OPEN_MS = Date.parse('2026-12-28T12:00:00+11:00');
+
+        function getSmokingCeremonyMs() { return GATES_OPEN_MS; }
+
+        function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+		function createPanZoomController(viewportId, imgId) {
+		  var vp = document.getElementById(viewportId);
+		  var img = document.getElementById(imgId);
+		  if (!vp || !img) return null;
+
+		  var scale = 1, minScale = 1, maxScale = 5, tx = 0, ty = 0;
+		  var pointers = new Map();
+		  var lastDist = 0, lastCenter = null, lastTap = 0;
+
+		  function clamp() {
+			var vw = vp.clientWidth, vh = vp.clientHeight;
+			var iw = (img.naturalWidth || 1024) * scale;
+			var ih = (img.naturalHeight || 723) * scale;
+			tx = iw <= vw ? (vw - iw) / 2 : Math.min(0, Math.max(vw - iw, tx));
+			ty = ih <= vh ? (vh - ih) / 2 : Math.min(0, Math.max(vh - ih, ty));
+		  }
+
+		  function apply() {
+			clamp();
+			img.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+		  }
+
+		  function fit() {
+			var vw = vp.clientWidth, vh = vp.clientHeight;
+			var nw = img.naturalWidth || 1024, nh = img.naturalHeight || 723;
+			if (!vw || !vh) return;
+			minScale = Math.min(vw / nw, vh / nh);
+			scale = minScale;
+			tx = (vw - nw * scale) / 2;
+			ty = (vh - nh * scale) / 2;
+			apply();
+		  }
+
+		  function zoomAt(factor, cx, cy) {
+			var prev = scale;
+			scale = Math.max(minScale, Math.min(maxScale, scale * factor));
+			var ratio = scale / prev;
+			tx = cx - (cx - tx) * ratio;
+			ty = cy - (cy - ty) * ratio;
+			apply();
+		  }
+
+		  vp.addEventListener('pointerdown', function (e) {
+			vp.setPointerCapture(e.pointerId);
+			pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+			if (pointers.size === 1) {
+			  var now = Date.now();
+			  if (now - lastTap < 280) {
+				var rect = vp.getBoundingClientRect();
+				if (scale > minScale * 1.15) fit();
+				else zoomAt(2.4, e.clientX - rect.left, e.clientY - rect.top);
+			  }
+			  lastTap = now;
+			} else if (pointers.size === 2) {
+			  var pts = Array.from(pointers.values());
+			  lastDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+			  lastCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+			}
+		  });
+
+		  vp.addEventListener('pointermove', function (e) {
+			if (!pointers.has(e.pointerId)) return;
+			var prev = pointers.get(e.pointerId);
+			pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+			if (pointers.size === 1) {
+			  tx += e.clientX - prev.x;
+			  ty += e.clientY - prev.y;
+			  apply();
+			} else if (pointers.size === 2) {
+			  var pts = Array.from(pointers.values());
+			  var dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+			  var center = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+			  var rect = vp.getBoundingClientRect();
+			  if (lastDist > 0) {
+				zoomAt(dist / lastDist, center.x - rect.left, center.y - rect.top);
+			  }
+			  if (lastCenter) {
+				tx += center.x - lastCenter.x;
+				ty += center.y - lastCenter.y;
+				apply();
+			  }
+			  lastDist = dist;
+			  lastCenter = center;
+			}
+		  });
+
+		  function endPointer(e) {
+			pointers.delete(e.pointerId);
+			if (pointers.size < 2) { lastDist = 0; lastCenter = null; }
+		  }
+		  vp.addEventListener('pointerup', endPointer);
+		  vp.addEventListener('pointercancel', endPointer);
+
+		  vp.addEventListener('wheel', function (e) {
+			e.preventDefault();
+			var rect = vp.getBoundingClientRect();
+			zoomAt(e.deltaY < 0 ? 1.2 : 0.83, e.clientX - rect.left, e.clientY - rect.top);
+		  }, { passive: false });
+
+		  if (img.complete) fit();
+		  else img.addEventListener('load', fit);
+		  window.addEventListener('resize', fit);
+
+		  return {
+			fit: fit,
+			zoomIn: function () { zoomAt(1.35, vp.clientWidth / 2, vp.clientHeight / 2); },
+			zoomOut: function () { zoomAt(0.74, vp.clientWidth / 2, vp.clientHeight / 2); }
+		  };
+		}
+
+		var inlineMapCtrl = createPanZoomController('siteMapViewport', 'siteMapImg');
+		var fsMapCtrl = createPanZoomController('fsMapViewport', 'fsMapImg');
+
+
+        function updateCountdown() {
+          var card = document.getElementById('countdownCard');
+          if (!card) return;
+          var now = getEffectiveNowMs();
+          var smokingMs = getSmokingCeremonyMs();
+          var target, phase;
+
+          if (now < GATES_OPEN_MS) {
+            target = GATES_OPEN_MS; phase = 'gates';
+          } else if (now < smokingMs) {
+            target = smokingMs; phase = 'smoking';
+          } else {
+            card.classList.add('hidden');
+            return;
+          }
+          card.classList.remove('hidden');
+
+          var kicker = document.getElementById('cdKicker');
+          var title = document.getElementById('cdTitle');
+          var sub = document.getElementById('cdSub');
+          var badge = document.getElementById('cdBadge');
+          if (phase === 'gates') {
+            if (kicker) kicker.textContent = 'Countdown to BTV 26/27';
+            if (title) title.textContent = 'First set';
+            if (sub) sub.textContent = 'Monday, 28 December • 12:00 PM';
+            if (badge) badge.textContent = 'Melbourne time (AEDT)';
+          } else {
+            if (kicker) kicker.textContent = 'Gates are open! Next up';
+            if (title) title.textContent = 'Smoking Ceremony';
+            if (sub) sub.textContent = 'Friday, 11 December • 3:10 PM at BTV';
+            if (badge) badge.textContent = 'Opens the music';
+          }
+
+          var diff = Math.max(0, Math.floor((target - now) / 1000));
+          var d = Math.floor(diff / 86400);
+          var h = Math.floor((diff % 86400) / 3600);
+          var mi = Math.floor((diff % 3600) / 60);
+          var s = diff % 60;
+          var set = function (id, v) { var el = document.getElementById(id); if (el && el.textContent !== v) el.textContent = v; };
+          set('cdDays', String(d));
+          set('cdHours', pad2(h));
+          set('cdMins', pad2(mi));
+          set('cdSecs', pad2(s));
+          card.setAttribute('aria-label', (phase === 'gates' ? 'Gates open' : 'Smoking Ceremony') + ' in ' + d + ' days ' + h + ' hours ' + mi + ' minutes');
+        }
+
+        function updateStatusMarquee() {
+          var vp = document.getElementById('liveStatusViewport');
+          var inner = document.getElementById('liveStatusSummary');
+          if (!vp || !inner) return;
+          var dist = inner.scrollWidth - vp.clientWidth;
+          if (dist > 2) {
+            vp.style.setProperty('--scroll-dist', Math.ceil(dist + 6) + 'px');
+            vp.style.setProperty('--scroll-dur', Math.max(7, Math.round(dist / 22) + 5) + 's');
+            vp.classList.add('is-overflowing');
+          } else {
+            vp.classList.remove('is-overflowing');
+            vp.style.removeProperty('--scroll-dist');
+          }
+        }
+
+        /* Time Sim is only for pre-festival previews: remove it once real time is inside the festival */
+        function updateSimAvailability() {
+          var lastEnd = Date.parse(DEFAULT_SCHEDULE[DEFAULT_SCHEDULE.length - 1].endIso);
+          var realNow = Date.now();
+          var inside = realNow >= GATES_OPEN_MS && realNow <= lastEnd;
+          var btn = document.getElementById('toggleSimDrawerBtn');
+          var drawer = document.getElementById('simDrawer');
+          if (btn) btn.classList.toggle('hidden', inside);
+          if (inside) {
+            if (drawer) drawer.classList.add('hidden');
+            if (simActive) {
+              simActive = false;
+              syncSimControlsUI();
+              renderAll();
+            }
+          }
+          updateStatusMarquee();
+        }
+
+        function updateHeaderHeightVar() {
+          var h = document.getElementById('appHeader');
+          if (h) document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px');
+        }
+
+        function syncNavUI() {
+          document.querySelectorAll('.bottom-nav-btn').forEach(function (b) {
+            b.classList.toggle('nav-active', b.getAttribute('data-view') === activeView);
+            b.setAttribute('aria-current', b.getAttribute('data-view') === activeView ? 'page' : 'false');
+          });
+        }
+
+        window.addEventListener('resize', function () { updateHeaderHeightVar(); updateStatusMarquee(); updateJumpNowVisibility(); });
+        if (window.MutationObserver) {
+          var statusEl = document.getElementById('liveStatusSummary');
+          if (statusEl) new MutationObserver(updateStatusMarquee).observe(statusEl, { childList: true, characterData: true, subtree: true });
+        }
+        window.addEventListener('orientationchange', function () { setTimeout(updateHeaderHeightVar, 250); });
+        if (window.ResizeObserver) {
+          var hdrEl = document.getElementById('appHeader');
+          if (hdrEl) new ResizeObserver(updateHeaderHeightVar).observe(hdrEl);
+        }
+
+        var scrollTopEl = document.getElementById('scrollTopBtn');
+        var scrollTicking = false;
+        window.addEventListener('scroll', function () {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          requestAnimationFrame(function () {
+            if (scrollTopEl) scrollTopEl.classList.toggle('hidden', window.scrollY < 600);
+            updateJumpNowVisibility();
+            scrollTicking = false;
+          });
+        }, { passive: true });
+
+        /* --------------------------------------------------------------------
+           11. INITIALIZE APP
+           -------------------------------------------------------------------- */
+        loadState();
+        setupPwaAssets();
+        registerServiceWorker();
+        updateInstallButtonVisibility();
+        updateHeaderHeightVar();
+        syncNavUI();
+        syncSimControlsUI();
+        activeDay = 'all';
+        renderAll();
+        updateCountdown();
+        updateSimAvailability();
+        setInterval(function () { updateCountdown(); updateSimAvailability(); }, 1000);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateStatusMarquee);
+
+        setInterval(function () {
+          if (!simActive) {
+            renderAll();
+          }
+        }, 30000);
+      } catch (fatalErr) {
+        console.error('BTV 26/27 App Init Error:', fatalErr);
+      }
+    })();
+  </script>
+</body>
+</html>
