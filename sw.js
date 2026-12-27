@@ -1,6 +1,6 @@
-const CACHE = 'btv-2027-v3';
+const CACHE = 'btv-2027-v4';
 const CORE = ['./', 'index.html'];
-const EXTRA = ['https://cdn.tailwindcss.com'];
+const EXTRA = [];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
     await c.addAll(CORE);
