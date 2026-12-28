@@ -734,7 +734,7 @@
   <style>
     
     .laser-tag { display:inline-block; font-size:.72rem; font-weight:800; color:#00766A; margin-top:.15rem; }
-    #laserCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 38; }
+    #laserCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 75; }
     #antLayer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 36; }
     #antLayer.hidden { display: none; }
     .ant { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer; touch-action: manipulation; filter: drop-shadow(0 0 1px rgba(255,253,249,.85)); }
@@ -794,9 +794,28 @@ html,body{background-image:linear-gradient(180deg,#E9E2FF 0,#FFE9F1 420px,#F0EEF
 #gridFs #gridView{flex:1;max-height:none;border-radius:0;min-height:0}
 #gridSheet{z-index:70}
 </style>
+<style>.tsec{width:max-content;min-width:100%}
+.tr{display:flex;border-bottom:1px solid #CFC8F0}
+.tl{position:sticky;left:0;z-index:3;width:78px;flex:none;display:flex;align-items:center;padding:0 5px;font-weight:800;font-size:11px;color:#fff}
+.tt{position:relative;flex:none}
+.tax{position:sticky;top:0;z-index:4;background:#F0EEFC}.tax .tl{background:#F0EEFC}.tax .tt{height:24px}
+.thr{position:absolute;top:5px;font-size:11px;font-weight:700;border-left:1px solid #8D85B8;padding-left:3px}
+.gs.th{border-left:0;border-top:4px solid var(--c);scroll-margin-left:90px}
+.gs.th>div,.gs.th small,.gs.th em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnow{position:absolute;top:0;bottom:0;border-left:2px solid #E00040;pointer-events:none;z-index:2}
+</style>
+<style>.gdays{display:flex;align-items:flex-start;gap:14px;width:max-content;min-width:100%}
+.gday{flex:none}.gdays .gday:only-child{flex:1}
+.tax .tt{height:44px}.tax .thr{top:24px}
+.tday{position:absolute;top:0;height:22px}
+.tday span{position:sticky;left:84px;display:inline-block;white-space:nowrap;font-weight:800;font-size:12px;padding:3px 4px}
+.tsep{position:absolute;top:0;bottom:0;border-left:3px solid #1D1548}
+</style>
+<style>#jumpNowBtn.calm{background:#1D1548}#gridFs .fsbar #fsLive.red{background:#C81E1E;color:#fff;border:2px solid #FFB000}</style>
+<style>.tnow{bottom:-1px}.tax .tnow::before{content:"";position:absolute;top:0;left:-5px;border:4px solid transparent;border-top:6px solid #E00040}.gax .gnow::before{content:"";position:absolute;left:0;top:-5px;border:4px solid transparent;border-left:6px solid #E00040}</style>
 </head>
 <body>
-<div id="gridFs" role="dialog" aria-label="Full screen grid"><div class="fsbar"><button type="button" id="fsLive">● Jump to live</button><button type="button" id="fsExit">✕ Exit full screen</button></div></div>
+<div id="gridFs" role="dialog" aria-label="Full screen timetable"><div class="fsbar"><button type="button" id="fsLive">● Jump to live</button><button type="button" id="fsExit">✕ Exit full screen</button></div></div>
 <div id="gridSheet" role="dialog" aria-label="Set details"></div>
 <script>//---------------------------------------------------------------------
 //
@@ -3234,7 +3253,7 @@ var qrcode = function() {
     <div id="scheduleView">
 
       <!-- Day Switcher Tabs (All Days + Fri / Sat / Sun) -->
-      <div id="viewSwitch" role="group" aria-label="Timetable view"><button type="button" data-view-mode="list" aria-pressed="true">List</button><button type="button" data-view-mode="grid" aria-pressed="false">Grid</button></div>
+      <div id="viewSwitch" role="group" aria-label="Timetable view"><button type="button" data-view-mode="timeline" aria-pressed="true">Timeline</button><button type="button" data-view-mode="list" aria-pressed="false">List</button><button type="button" data-view-mode="grid" aria-pressed="false">Grid</button></div>
       <div id="dayTabsBar" class="day-tabs-sticky grid grid-cols-5 gap-1.5 sm:gap-2 mb-1">
         <button type="button" id="dayTabAll" data-action="select-day" data-day="all" class="py-2.5 px-1.5 rounded-2xl border-2 text-center transition font-extrabold text-xs sm:text-sm">
           <div>All Days</div>
@@ -3288,7 +3307,7 @@ var qrcode = function() {
 
           <button type="button" data-action="toggle-filter" data-filter="veryhigh" id="chip-veryhigh" class="filter-chip">
             <span class="dot" style="background:#B45309"></span>
-            <span>Must See (1 max)</span>
+            <span>Must See</span>
             <span id="count-veryhigh" class="opacity-80">(1)</span>
           </button>
 
@@ -3349,7 +3368,7 @@ var qrcode = function() {
 
       <!-- Rendered Set Cards Container -->
       <div id="scheduleListContainer" class="card-grid"></div>
-      <button type="button" id="gridFullBtn" style="display:none">⛶ Full screen grid</button>
+      <button type="button" id="gridFullBtn" style="display:none">⛶ Full screen</button>
       <div id="gridView" style="display:none"></div>
     </div>
 
@@ -3362,7 +3381,7 @@ var qrcode = function() {
           <div>
             <h2 class="font-editorial text-lg font-black text-[#1D1548]">Customize Your Vibe &amp; Notes</h2>
             <p class="text-xs text-[#4B4570] mt-0.5">
-              Everything saves locally on your device. Only <strong>1 act</strong> can hold <strong>Must See</strong> across the whole weekend.
+              Everything saves locally on your device. Tag as many sets as you like as <strong>Must See</strong>.
             </p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full sm:w-auto">
@@ -3594,9 +3613,30 @@ var qrcode = function() {
 
       <div class="mt-3.5 space-y-3.5 text-xs sm:text-sm text-[#1D1548] leading-relaxed">
         <div>
-          <h4 class="font-black text-sm mb-1">1. Color-Coded Priority System</h4>
+          <h4 class="font-black text-sm mb-1">Three Ways to View</h4>
+          <ul class="space-y-1.5 text-xs list-disc pl-4">
+            <li><strong>Timeline (default):</strong> stages down the side, time runs left to right. Swipe sideways for time and days, up and down for stages.</li>
+            <li><strong>List:</strong> one card per set, in time order.</li>
+            <li><strong>Grid:</strong> stages across, time runs down. Days sit side by side.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-black text-sm mb-1">Getting Around</h4>
+          <ul class="space-y-1.5 text-xs list-disc pl-4">
+            <li><strong>Days:</strong> pick one day, or All Days to scroll through them all.</li>
+            <li><strong>Stages:</strong> tap as many stage buttons as you like. Tap again to remove one, or All stages to reset.</li>
+            <li><strong>Set details:</strong> in Timeline or Grid, tap a set to tick it, change its tag or add a note.</li>
+            <li><strong>Full screen:</strong> for Timeline and Grid. Choose your day and stages first. Turn your phone sideways for more room.</li>
+            <li><strong>Jump to Live:</strong> goes to what’s on now, or the next set. In Timeline and Grid it’s blue while you’re viewing the current time, and turns red during the festival when you move away.</li>
+            <li><strong>Tags:</strong> Cancelled sets are striped in Timeline and Grid. Possible change means times may move.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-black text-sm mb-1">Priority Colours</h4>
           <ul class="space-y-1.5 text-xs text-[#4A3D36]">
-            <li><strong>Must See (1 Max — Amber):</strong> Your single unmissable set of the entire weekend. Only 1 act can hold Must See at a time.</li>
+            <li><strong>Must See (Amber):</strong> Your unmissable sets. Tag as many as you like.</li>
             <li><strong>Front &amp; Centre (Teal):</strong> Strong musical matches worth catching at the festival.</li>
             <li><strong>Worth a Wander (Sky Blue):</strong> Fun, high-energy, or solid groove sets worth checking out.</li>
             <li><strong>Maybe / Wildcard (Sand):</strong> Unrated acts (blank slate) or open-minded wildcards.</li>
@@ -3606,24 +3646,24 @@ var qrcode = function() {
         </div>
 
         <div>
-          <h4 class="font-black text-sm mb-1">2. Build Your Weekend Plan</h4>
+          <h4 class="font-black text-sm mb-1">Build Your Plan</h4>
           <p class="text-xs text-[#4A3D36]">
-            Tap the square checkbox on the right of any card to tick sets into <strong>My Ticked</strong>, then use the filter chips at the top (you can select multiple tags at once) to view your personal clash-free run sheet.
+            In List, tap the square checkbox on a card. In Timeline or Grid, tap a set, then <strong>Tick</strong>. Ticked sets go into <strong>My Ticked</strong>, then use the filter chips at the top (you can select multiple tags at once) to view your personal clash-free run sheet.
           </p>
         </div>
 
         <div>
-          <h4 class="font-black text-sm mb-1">3. Make It Yours &amp; Share</h4>
+          <h4 class="font-black text-sm mb-1">Make It Yours &amp; Share</h4>
           <p class="text-xs text-[#4A3D36]">
             Switch to <strong>Customize Tags &amp; Notes</strong> to start from a blank slate (the default), re-tag artists, write multi-line camp notes, or export/import JSON codes with your crew. Everything saves offline on your phone.
           </p>
         </div>
 
         <div>
-          <h4 class="font-black text-sm mb-1">4. Hidden Extras</h4>
+          <h4 class="font-black text-sm mb-1">Hidden Extras</h4>
           <ul class="space-y-1.5 text-xs">
             <li><strong>Ants:</strong> tap the app icon at the top left to let them out. Tap an ant to squish it, and tap the icon again to clear them.</li>
-            <li><strong>Lasers:</strong> some late-night electronic sets hide a 5-second show. Tap their cards to find them. Skip it if flashing light bothers you.</li>
+            <li><strong>Lasers:</strong> some late-night electronic sets hide a 5-second show. Tap around to find them. Skip it if flashing light bothers you.</li>
           </ul>
         </div>
       </div>
@@ -3842,7 +3882,7 @@ var activeStages=new Set();
            3. OPTION 2 PRIORITY TIER LABELS & CUSTOM ARTWORK HELPERS
            -------------------------------------------------------------------- */
         var TIER_LABELS = {
-          veryhigh: 'Must See (1 max)',
+          veryhigh: 'Must See',
           high: 'Front & Centre',
           modhigh: 'Worth a Wander',
           neutral: 'Maybe / Wildcard',
@@ -3892,22 +3932,7 @@ var activeStages=new Set();
           return map;
         }
 
-        function enforceSingleBootInState() {
-          var bootIds = [];
-          DEFAULT_SCHEDULE.forEach(function (item) {
-            if (state.tiers[item.id] === 'veryhigh') {
-              bootIds.push(item.id);
-            }
-          });
-          if (bootIds.length > 1) {
-            var keepId = bootIds.indexOf('sat-dtrain') !== -1 ? 'sat-dtrain' : bootIds[0];
-            bootIds.forEach(function (id) {
-              if (id !== keepId) {
-                state.tiers[id] = 'high';
-              }
-            });
-          }
-        }
+        function enforceSingleBootInState() {} // any number of Must See sets is allowed
 
         // Shared storage format (identical to index.html):
         //   { ticks: [id, ...], custom: { id: { tier?, note? } } }
@@ -4758,10 +4783,43 @@ var activeStages=new Set();
           return rect.bottom > topBound + 20 && rect.top < bottomBound - 20;
         }
 
+        function inFestivalTime() {
+          var now = getEffectiveNowMs(), end = Math.max.apply(null, DEFAULT_SCHEDULE.filter(function (d) { return d.status !== 'Cancelled'; }).map(function (d) { return Date.parse(d.endIso); }));
+          return now >= GATES_OPEN_MS && now < end;
+        }
+
+        // the current-time line, ignoring cancelled days
+        function liveLine() {
+          var day = new Date(getEffectiveNowMs() + 39600000).getUTCDate(), g = document.getElementById('gridView');
+          if (day === 28 || day === 29) return null;
+          return g.querySelector('.tnow, .gnow');
+        }
+        function viewingLive() {
+          var line = liveLine(), g = document.getElementById('gridView');
+          if (!line) line = g.querySelector('#liveNowMarker');
+          if (!line) return false;
+          var l = line.getBoundingClientRect(), v = g.getBoundingClientRect(), top = Math.max(v.top, 0), bottom = Math.min(v.bottom, window.innerHeight);
+          if (bottom - top < 120) return false;
+          if (line.classList.contains('tnow') || line.classList.contains('th')) return l.left >= v.left + 76 && l.left <= v.right;
+          return l.top >= top + 34 && l.top <= bottom;
+        }
+        function goNow() {
+          var line = liveLine(), g = document.getElementById('gridView');
+          if (!line) return false;
+          var l = line.getBoundingClientRect(), v = g.getBoundingClientRect();
+          if (line.classList.contains('tnow')) g.scrollLeft += l.left - v.left - Math.max(90, v.width / 3);
+          else { g.scrollTop += l.top - v.top - g.clientHeight / 3; var box = line.closest('.gday'); if (box) g.scrollLeft += box.getBoundingClientRect().left - v.left; }
+          return true;
+        }
+        document.getElementById('gridView').addEventListener('scroll', function () { updateJumpNowVisibility(); }, { passive: true });
+
         function updateJumpNowVisibility() {
           var jumpBtn = document.getElementById('jumpNowBtn');
           if (!jumpBtn) return;
-          jumpBtn.classList.toggle('hidden', !hasLiveTarget || isLiveMarkerVisible());
+          var timed = viewMode !== 'list', away = inFestivalTime() && !viewingLive();
+          jumpBtn.classList.toggle('hidden', !hasLiveTarget || (!timed && isLiveMarkerVisible()));
+          jumpBtn.classList.toggle('calm', timed && !away);
+          document.getElementById('fsLive').classList.toggle('red', away);
         }
 
         function updateClockAndLiveSummary() {
@@ -4922,33 +4980,13 @@ var activeStages=new Set();
         /* --------------------------------------------------------------------
            8. RENDER SCHEDULE & CUSTOMIZE VIEWS
            -------------------------------------------------------------------- */
-        var viewMode = 'list', sheetId = null, gridKey = '';
-        try { viewMode = localStorage.getItem('btv27_view') === 'grid' ? 'grid' : 'list'; } catch (e) {}
+        var viewMode = 'timeline', sheetId = null, gridKey = '';
+        try { var saved = localStorage.getItem('btv27_view2'); if (saved === 'list' || saved === 'grid') viewMode = saved; } catch (e) {}
         var SC = {V:'#C81E66',D:'#6A2BD9',R:'#00766A',U:'#2F5BEA',S:'#B42318',C:'#4D7C0F',Q:'#A21CAF',J:'#1D1548',W:'#14532D',P:'#0369A1',L:'#92400E',Z:'#6B4E8E'};
         function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
         function tierOf(i) { return state.tiers[i.id] || i.tier; }
         function noteOf(i) { return Object.prototype.hasOwnProperty.call(state.notes, i.id) ? state.notes[i.id] : i.note; }
-        function drawGrid(items, nowMs) {
-          var g = document.getElementById('gridView'), key = activeDay + Array.from(activeStages).join(), x = g.scrollLeft, y = g.scrollTop;
-          g.textContent = '';
-          if (!items.length) { g.appendChild(mk('p', 'gd', 'No sets match your filters.')); return; }
-          var cols = Object.keys(SC).filter(function (s) { return items.some(function (i) { return i.stage === s; }); });
-          var target = items.find(function (i) { return i.status !== 'Cancelled' && Date.parse(i.endIso) > nowMs; });
-          ['mon','tue','wed','thu'].forEach(function (day) {
-            var list = items.filter(function (i) { return i.day === day; });
-            if (!list.length) return;
-            var t0 = Math.floor(Math.min.apply(null, list.map(function (i) { return Date.parse(i.startIso); })) / 3600000) * 3600000;
-            var t1 = Math.max.apply(null, list.map(function (i) { return Date.parse(i.endIso); }));
-            function px(ms) { return (ms - t0) / 60000 * 2.4 + 6; }
-            g.appendChild(mk('div', 'gd', DAY_INFO[day].title));
-            var row = mk('div', 'grow'); g.appendChild(row);
-            function col(cls, title, color) { var c = mk('div', cls), hd = mk('div', 'ghd', title), bd = mk('div', 'gbd'); if (color) hd.style.background = color; bd.style.height = (px(t1) + 6) + 'px'; c.appendChild(hd); c.appendChild(bd); row.appendChild(c); return bd; }
-            var axis = col('gax', '');
-            for (var t = t0; t <= t1; t += 3600000) { var lab = mk('span', 'ghr', formatHour(t)); lab.style.top = px(t) + 'px'; axis.appendChild(lab); }
-            cols.forEach(function (s) {
-              var bd = col('gcol', STAGES[s], SC[s]), ends = [], mine = list.filter(function (i) { return i.stage === s; });
-              var lanes = mine.map(function (i) { var n = 0; while (ends[n] > Date.parse(i.startIso)) n++; ends[n] = Date.parse(i.endIso); return n; });
-              mine.forEach(function (i, k) {
+        function setBlock(i, nowMs, target) {
                 var a = Date.parse(i.startIso), b = Date.parse(i.endIso), off = i.status === 'Cancelled', live = !off && nowMs >= a && nowMs < b;
                 var e = mk('button', 'gs' + (off ? ' off' : '') + (state.ticked[i.id] ? ' tk' : '') + (live ? ' live' : ''));
                 e.type = 'button'; e.setAttribute('data-grid-id', i.id);
@@ -4957,6 +4995,93 @@ var activeStages=new Set();
                 e.appendChild(mk('div', '', i.name)); e.appendChild(mk('small', '', i.timeText));
                 if (i.genre) e.appendChild(mk('em', '', i.genre));
                 if (i.vibe) e.appendChild(mk('em', 'gv', i.vibe));
+                return e;
+        }
+        // first and last time to draw for a day: the filtered sets, stretched to include "now" while that day is running
+        function daySpan(day, list, nowMs) {
+          var lo = Math.min.apply(null, list.map(function (i) { return Date.parse(i.startIso); })), hi = Math.max.apply(null, list.map(function (i) { return Date.parse(i.endIso); }));
+          var all = DEFAULT_SCHEDULE.filter(function (i) { return i.day === day; });
+          if (nowMs >= Math.min.apply(null, all.map(function (i) { return Date.parse(i.startIso); })) && nowMs < Math.max.apply(null, all.map(function (i) { return Date.parse(i.endIso); }))) {
+            lo = Math.min(lo, nowMs - 900000); hi = Math.max(hi, nowMs + 900000);
+          }
+          return { t0: Math.floor(lo / 3600000) * 3600000, t1: hi };
+        }
+        function drawTimeline(g, items, nowMs, target) {
+          var W = 0, seg = {};
+          var days = ['mon','tue','wed','thu'].filter(function (day) {
+            var list = items.filter(function (i) { return i.day === day; });
+            if (!list.length) return false;
+            var span = daySpan(day, list, nowMs), t0 = span.t0, t1 = span.t1;
+            seg[day] = { t0: t0, t1: t1, x: W, w: (t1 - t0) / 60000 * 2.6 + 8 };
+            W += seg[day].w + 16;
+            return true;
+          });
+          W -= 16;
+          function px(day, ms) { return seg[day].x + (ms - seg[day].t0) / 60000 * 2.6 + 2; }
+          var sec = mk('div', 'tsec'); g.appendChild(sec);
+          function row(cls, label, color) { var r = mk('div', 'tr ' + cls), l = mk('div', 'tl', label), t = mk('div', 'tt'); if (color) l.style.background = color; t.style.width = W + 'px'; r.appendChild(l); r.appendChild(t); sec.appendChild(r); return t; }
+          var axis = row('tax', '');
+          days.forEach(function (day) {
+            var d = mk('div', 'tday'); d.setAttribute('data-day', day); d.style.left = seg[day].x + 'px'; d.style.width = seg[day].w + 'px';
+            d.appendChild(mk('span', '', DAY_INFO[day].title)); axis.appendChild(d);
+            for (var t = seg[day].t0; t < seg[day].t1; t += 3600000) { var lab = mk('span', 'thr', formatHour(t)); lab.style.left = px(day, t) + 'px'; axis.appendChild(lab); }
+          });
+          days.forEach(function (day) { if (nowMs > seg[day].t0 && nowMs < seg[day].t1) { var line = mk('div', 'tnow'); line.style.left = px(day, nowMs) + 'px'; line.setAttribute('data-day', day); axis.appendChild(line); } });
+          Object.keys(SC).forEach(function (s) {
+            var mine = items.filter(function (i) { return i.stage === s; });
+            if (!mine.length) return;
+            var ends = [], lanes = mine.map(function (i) { var n = 0; while (ends[n] > Date.parse(i.startIso)) n++; ends[n] = Date.parse(i.endIso); return n; });
+            var track = row('', STAGES[s], SC[s]), lh = Math.max(92, ends.length * 72) / ends.length;
+            track.style.height = (lh * ends.length) + 'px';
+            days.slice(1).forEach(function (day) { var sep = mk('div', 'tsep'); sep.style.left = (seg[day].x - 9) + 'px'; track.appendChild(sep); });
+            mine.forEach(function (i, k) {
+              var a = Date.parse(i.startIso), e = setBlock(i, nowMs, target);
+              e.classList.add('th'); e.setAttribute('data-day', i.day);
+              e.style.cssText = '--c:' + SC[s] + ';left:' + px(i.day, a) + 'px;width:' + (px(i.day, Date.parse(i.endIso)) - px(i.day, a) - 2) + 'px;top:' + (lanes[k] * lh + 3) + 'px;height:' + (lh - 6) + 'px';
+              track.appendChild(e);
+            });
+            days.forEach(function (day) { if (nowMs > seg[day].t0 && nowMs < seg[day].t1) { var line = mk('div', 'tnow'); line.style.left = px(day, nowMs) + 'px'; line.setAttribute('data-day', day); track.appendChild(line); } });
+          });
+        }
+        function drawGrid(items, nowMs) {
+          var g = document.getElementById('gridView'), key = viewMode + activeDay + Array.from(activeStages).join(), x = g.scrollLeft, y = g.scrollTop;
+          g.textContent = '';
+          function placeScroll() {
+            if (key === gridKey) { g.scrollLeft = x; g.scrollTop = y; return; }
+            gridKey = key; g.scrollLeft = 0; g.scrollTop = 0;
+            var m = g.querySelector('#liveNowMarker');
+            if (viewMode === 'timeline') {
+              var day = m && m.getAttribute('data-day'), now = g.querySelector('.tnow[data-day="' + day + '"]');
+              var first = Array.prototype.slice.call(g.querySelectorAll('.tt'), 1, 4).map(function (t) { var b = t.querySelector('.gs[data-day="' + day + '"]'); return b ? b.offsetLeft : Infinity; });
+              var left = now ? now.offsetLeft - 40 : Math.min.apply(null, first) - 2;
+              if (isFinite(left)) g.scrollLeft = left;
+            } else if (activeDay === 'all' && m && g.offsetParent) {
+              var box = m.closest('.gday');
+              g.scrollLeft = box.getBoundingClientRect().left - g.getBoundingClientRect().left;
+            }
+            if (viewMode === 'grid' && g.offsetParent) goNow();
+          }
+          if (!items.length) { g.appendChild(mk('p', 'gd', 'No sets match your filters.')); return; }
+          var cols = Object.keys(SC).filter(function (s) { return items.some(function (i) { return i.stage === s; }); });
+          var target = items.find(function (i) { return i.status !== 'Cancelled' && Date.parse(i.endIso) > nowMs; });
+          if (viewMode === 'timeline') { drawTimeline(g, items, nowMs, target); placeScroll(); return; }
+          ['mon','tue','wed','thu'].forEach(function (day) {
+            var list = items.filter(function (i) { return i.day === day; });
+            if (!list.length) return;
+            var span = daySpan(day, list, nowMs), t0 = span.t0, t1 = span.t1;
+            function px(ms) { return (ms - t0) / 60000 * 2.4 + 6; }
+            var wrap = g.querySelector('.gdays') || g.appendChild(mk('div', 'gdays')), box = wrap.appendChild(mk('div', 'gday'));
+            box.appendChild(mk('div', 'gd', DAY_INFO[day].title));
+            var row = box.appendChild(mk('div', 'grow'));
+            function col(cls, title, color) { var c = mk('div', cls), hd = mk('div', 'ghd', title), bd = mk('div', 'gbd'); if (color) hd.style.background = color; bd.style.height = (px(t1) + 6) + 'px'; c.appendChild(hd); c.appendChild(bd); row.appendChild(c); return bd; }
+            var axis = col('gax', '');
+            for (var t = t0; t <= t1; t += 3600000) { var lab = mk('span', 'ghr', formatHour(t)); lab.style.top = px(t) + 'px'; axis.appendChild(lab); }
+            if (nowMs > t0 && nowMs < t1) { var mark = mk('div', 'gnow'); mark.style.top = px(nowMs) + 'px'; axis.appendChild(mark); }
+            cols.forEach(function (s) {
+              var bd = col('gcol', STAGES[s], SC[s]), ends = [], mine = list.filter(function (i) { return i.stage === s; });
+              var lanes = mine.map(function (i) { var n = 0; while (ends[n] > Date.parse(i.startIso)) n++; ends[n] = Date.parse(i.endIso); return n; });
+              mine.forEach(function (i, k) {
+                var a = Date.parse(i.startIso), b = Date.parse(i.endIso), e = setBlock(i, nowMs, target);
                 var w = 100 / ends.length;
                 e.style.cssText = '--c:' + SC[s] + ';top:' + px(a) + 'px;height:' + (px(b) - px(a) - 2) + 'px;left:calc(' + (w * lanes[k]) + '% + 2px)';
                 e.setAttribute('data-lane', lanes[k]);
@@ -4966,8 +5091,7 @@ var activeStages=new Set();
               if (nowMs > t0 && nowMs < t1) { var line = mk('div', 'gnow'); line.style.top = px(nowMs) + 'px'; bd.appendChild(line); }
             });
           });
-          if (key === gridKey) { g.scrollLeft = x; g.scrollTop = y; }
-          gridKey = key;
+          placeScroll();
         }
         function formatHour(ms) { var hr = new Date(ms + 39600000).getUTCHours(); return (hr % 12 || 12) + (hr < 12 ? 'am' : 'pm'); }
         var fs = document.getElementById('gridFs'), fsHome = document.getElementById('gridView');
@@ -4979,7 +5103,7 @@ var activeStages=new Set();
         }
         document.getElementById('gridFullBtn').onclick = function () { setFull(true); };
         document.getElementById('fsExit').onclick = function () { setFull(false); };
-        document.getElementById('fsLive').onclick = function () { var m = document.getElementById('liveNowMarker'); if (m) m.scrollIntoView({ block: 'center', inline: 'center' }); };
+        document.getElementById('fsLive').onclick = function () { if (goNow()) return; var m = document.getElementById('liveNowMarker'); if (m) m.scrollIntoView({ block: 'center', inline: 'center' }); };
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fs.style.display === 'flex') setFull(false); });
 
         function openSheet(id) {
@@ -4992,7 +5116,6 @@ var activeStages=new Set();
           var sel = mk('select'); sel.setAttribute('aria-label', 'Tag');
           ['veryhigh','high','modhigh','neutral','low'].concat(tierOf(i) === 'break' ? ['break'] : []).forEach(function (k) { var o = mk('option', '', TIER_LABELS[k]); o.value = k; o.selected = tierOf(i) === k; sel.appendChild(o); });
           sel.onchange = function () {
-            if (sel.value === 'veryhigh') DEFAULT_SCHEDULE.forEach(function (d) { if (d.id !== id && tierOf(d) === 'veryhigh') state.tiers[d.id] = 'neutral'; });
             state.tiers[id] = sel.value; saveState(); updateLegendCountsAndChips(); renderSchedule();
           };
           var note = mk('textarea'); note.value = noteOf(i) || ''; note.placeholder = 'Add a note'; note.setAttribute('aria-label', 'Note');
@@ -5005,7 +5128,7 @@ var activeStages=new Set();
         }
         document.addEventListener('click', function (e) {
           var v = e.target.closest('[data-view-mode]'), b = e.target.closest('[data-grid-id]');
-          if (v) { viewMode = v.getAttribute('data-view-mode'); try { localStorage.setItem('btv27_view', viewMode); } catch (err) {} document.getElementById('gridSheet').style.display = 'none'; sheetId = null; renderSchedule(); }
+          if (v) { viewMode = v.getAttribute('data-view-mode'); try { localStorage.setItem('btv27_view2', viewMode); } catch (err) {} document.getElementById('gridSheet').style.display = 'none'; sheetId = null; renderSchedule(); }
           if (b) openSheet(b.getAttribute('data-grid-id'));
           if (e.target.closest('[data-view="customize"], [data-view="info"]')) { document.getElementById('gridSheet').style.display = 'none'; sheetId = null; }
         });
@@ -5037,14 +5160,14 @@ var activeStages=new Set();
             return dayMatch && itemMatchesActiveFilters(item);
           });
 
-          var isGrid = viewMode === 'grid';
+          var isGrid = viewMode !== 'list';
           container.style.display = isGrid ? 'none' : '';
           document.getElementById('gridView').style.display = isGrid ? 'block' : 'none';
           document.getElementById('gridFullBtn').style.display = isGrid ? 'block' : 'none';
           document.querySelectorAll('[data-view-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view-mode') === viewMode); });
           var tickBtn = document.getElementById('sheetTick');
           if (tickBtn) tickBtn.textContent = state.ticked[sheetId] ? '✓ Ticked' : 'Tick';
-          if (isGrid) { container.innerHTML = ''; drawGrid(visibleItems, nowMs); return; }
+          if (isGrid) { container.innerHTML = ''; drawGrid(visibleItems, nowMs); updateJumpNowVisibility(); return; }
 
           if (visibleItems.length === 0) {
             container.innerHTML =
@@ -5579,28 +5702,9 @@ var activeStages=new Set();
             var newTier = btn.getAttribute('data-tier');
             if (!targetId || !newTier) return;
 
-            if (newTier === 'veryhigh') {
-              var previousBootName = null;
-              DEFAULT_SCHEDULE.forEach(function (item) {
-                if (item.id !== targetId && state.tiers[item.id] === 'veryhigh') {
-                  state.tiers[item.id] = 'high';
-                  previousBootName = item.name;
-                }
-              });
-              state.tiers[targetId] = 'veryhigh';
-              saveState();
-              renderAll();
-              var awardedAct = DEFAULT_SCHEDULE.find(function (x) { return x.id === targetId; });
-              if (previousBootName) {
-                showToast('Must See moved to ' + (awardedAct ? awardedAct.name : targetId) + ' (' + previousBootName + ' → Front & Centre)');
-              } else {
-                showToast('Must See awarded to ' + (awardedAct ? awardedAct.name : targetId) + '!');
-              }
-            } else {
-              state.tiers[targetId] = newTier;
-              saveState();
-              renderAll();
-            }
+            state.tiers[targetId] = newTier;
+            saveState();
+            renderAll();
             return;
           }
 
@@ -5789,7 +5893,8 @@ var activeStages=new Set();
             }
             var marker = document.getElementById('liveNowMarker');
             if (marker) {
-              marker.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (viewMode !== 'list' && goNow()) { document.getElementById('gridView').scrollIntoView({ block: 'nearest' }); updateJumpNowVisibility(); }
+              else marker.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
             return;
           }
